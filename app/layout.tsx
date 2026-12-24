@@ -17,10 +17,31 @@ const fontMono = Geist_Mono({
   variable: "--font-geist-mono",
 })
 
+const title = "Theme Flow"
+const description =
+  "Explore interactive light and dark mode transitions built with Three.js, Liquid Glass UI, and the View Transition API. Preview each effect and copy its source code."
+const socialImage = { url: "/meta-img.webp", alt: "Theme Flow preview" }
+
 export const metadata: Metadata = {
-  title: "Theme Flow",
-  description:
-    "Try sixteen full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.",
+  metadataBase: new URL("https://theme-toggle-collection.vercel.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: title,
+    locale: "en_US",
+    title,
+    description,
+    images: [{ ...socialImage, width: 1581, height: 830, type: "image/webp" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [socialImage],
+  },
   icons: {
     icon: {
       url: "/favicons/favicon-96x96.png",
