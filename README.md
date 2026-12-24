@@ -2,7 +2,7 @@
   <img src="public/logo.webp" alt="" width="160" />
   <h1>Theme Flow</h1>
   <p><strong>Switch between light and dark, your way.</strong></p>
-  <p>Ten interactive, full-page theme transitions built with Three.js and Liquid Glass UI.</p>
+  <p>Fifteen interactive, full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.</p>
   <p>
     <a href="https://github.com/PhatJack/theme-toggle-collection/stargazers"><img src="https://img.shields.io/github/stars/PhatJack/theme-toggle-collection?style=flat" alt="GitHub stars" /></a>
     <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-16-000000?logo=next.js" alt="Next.js 16" /></a>
@@ -36,6 +36,11 @@ Open [localhost:3000](http://localhost:3000) to try the transitions. Press **D**
 | Transition | Variant | Effect |
 | --- | --- | --- |
 | Glass Sweep | `glass-sweep` | Top-down color band |
+| Glass Squeegee | `glass-squeegee` | Narrow refracting lens that wipes from top to bottom |
+| Glass Shutter | `glass-shutter` | Two glass panels meet in the center and open onto the new theme |
+| Corner Peel | `corner-peel` | A curved glass rim peels diagonally from the top-left corner |
+| Liquid Flood | `liquid-flood` | Wavy reveal that expands from the switch to fill the viewport |
+| Black Hole | `black-hole` | The old theme spirals into a black hole at the center of the viewport |
 | Prism Fold | `prism-fold` | Prismatic panels |
 | Gravity Well | `gravity-well` | Spiral distortion |
 | Aurora Curtain | `aurora-curtain` | Light ribbons |
@@ -61,7 +66,7 @@ export default function Example() {
 | Prop | Type | Default | Behavior |
 | --- | --- | --- | --- |
 | `variant` | `ThemeVariant` | Required | Selects an effect from the catalog. |
-| `quick` | `boolean` | `false` | Runs Three.js effects in 920 ms instead of 1,150 ms. Glass Sweep uses its own timing. |
+| `quick` | `boolean` | `false` | Shortens the selected effect. Glass Sweep uses its own timing. |
 
 ## Local Development
 
@@ -83,3 +88,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md) for the code map, a walkthrough fo
 
 - [Liquid Glass UI](https://liquidglass.onemorethink.dev) provides the glass components and sweep.
 - The hero stickers use [Twemoji graphics](public/afterlight-stickers/NOTICE.txt).
+
+## License
+
+Theme Flow’s original code is available under the [MIT License](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for vendored components and assets.

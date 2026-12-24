@@ -8,11 +8,20 @@ export type ThemeVariantConfig = {
     name: string
     github?: `https://github.com/${string}`
   }
-} & (ThemeMotion | { sweep: true })
+} & (
+  | ThemeMotion
+  | { sweep: "glass-sweep" | "glass-squeegee" }
+  | { viewTransition: "liquid-flood" | "black-hole" | "glass-shutter" | "corner-peel" }
+)
 
 // Register new effects here. The gallery renders one card per variant.
 export const themeVariants = {
-  "glass-sweep": { name: "Glass Sweep", note: "Top-down color band", accent: "#806bf5", sweep: true },
+  "glass-sweep": { name: "Glass Sweep", note: "Top-down color band", accent: "#806bf5", sweep: "glass-sweep" },
+  "glass-squeegee": { name: "Glass Squeegee", note: "Top-down refracting lens", accent: "#42b9d8", sweep: "glass-squeegee" },
+  "glass-shutter": { name: "Glass Shutter", note: "Panels close and reopen", accent: "#9d86ff", viewTransition: "glass-shutter" },
+  "corner-peel": { name: "Corner Peel", note: "Curved diagonal reveal", accent: "#dd92cb", viewTransition: "corner-peel" },
+  "liquid-flood": { name: "Liquid Flood", note: "Expanding liquid reveal", accent: "#8f7cff", viewTransition: "liquid-flood" },
+  "black-hole": { name: "Black Hole", note: "Full-page spiral collapse", accent: "#ff9d3c", viewTransition: "black-hole" },
   "prism-fold": { name: "Prism Fold", note: "Prismatic panels", effect: 0, accent: "#a478ff" },
   "gravity-well": { name: "Gravity Well", note: "Spiral distortion", effect: 1, accent: "#677afa" },
   "aurora-curtain": { name: "Aurora Curtain", note: "Light ribbons", effect: 2, accent: "#4acdad" },

@@ -6,12 +6,21 @@ import { useSyncExternalStore } from "react"
 import { flushSync } from "react-dom"
 
 import { GlassButton } from "@/components/liquid-glass"
+import { playBlackHole } from "@/data/resource/black-hole"
+import { playCornerPeel } from "@/data/resource/corner-peel"
+import { playGlassShutter } from "@/data/resource/glass-shutter"
+import { playLiquidFlood } from "@/data/resource/liquid-flood"
 import { themeVariants, type ThemeVariant } from "@/data/varitants"
 
 type Theme = "light" | "dark"
 
 const subscribeToHydration = () => () => {}
 let latestMotion = 0
+const viewTransitions = {
+  "black-hole": playBlackHole,
+  "corner-peel": playCornerPeel,
+  "glass-shutter": playGlassShutter,
+}
 
 function animateTheme(
   variant: ThemeVariant,
@@ -21,8 +30,8 @@ function animateTheme(
   quick: boolean
 ) {
   const motion = themeVariants[variant]
-  if (document.querySelector("[data-sweep-band]")) return
-  if ("sweep" in motion && document.querySelector("canvas[data-theme-motion]")) return
+  if (document.querySelector("[data-sweep-band], [data-theme-view-transition]")) return
+  if (("sweep" in motion || "viewTransition" in motion) && document.querySelector("canvas[data-theme-motion]")) return
 
   const motionId = ++latestMotion
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -34,12 +43,21 @@ function animateTheme(
     if (motionId === latestMotion) flushSync(change)
   }
 
+  if ("viewTransition" in motion) {
+    if (motion.viewTransition === "liquid-flood") void playLiquidFlood(control, apply, quick)
+    else void viewTransitions[motion.viewTransition](apply, quick)
+    return
+  }
+
   if ("sweep" in motion) {
-    void import("@/data/resource/glass-sweep")
-      .then(({ playGlassThemeSweep }) => {
+    const play = motion.sweep === "glass-squeegee"
+      ? import("@/data/resource/glass-squeegee").then(({ playGlassSqueegee }) => {
+        if (motionId === latestMotion) playGlassSqueegee(control, apply, quick)
+      })
+      : import("@/data/resource/glass-sweep").then(({ playGlassThemeSweep }) => {
         if (motionId === latestMotion) playGlassThemeSweep(control, theme, apply)
       })
-      .catch(apply)
+    void play.catch(apply)
     return
   }
 

@@ -16,6 +16,7 @@
     ["Gravity Well", 'canvas[data-theme-motion="1"]'],
     ["Rainbow Star", 'canvas[data-theme-motion="8"]'],
     ["Glass Sweep", "canvas[data-sweep-band]"],
+    ["Glass Squeegee", "canvas[data-sweep-band]"],
   ]) {
     const wasDark = root.classList.contains("dark")
     const control = document.querySelector(`button[aria-label^="${name}"]`)
@@ -28,5 +29,59 @@
     assert(canvas(), "Canvas ended before the page theme switched")
     await waitFor(() => !canvas(), `${name} canvas did not clean up`)
     console.info(`${name} switched the page theme and removed its canvas.`)
+  }
+
+  if (typeof document.startViewTransition === "function") {
+    const control = document.querySelector('button[aria-label^="Liquid Flood"]')
+    assert(control, "Liquid Flood control is missing")
+    control.scrollIntoView({ behavior: "instant", block: "center" })
+    const isFlooding = () => root.dataset.themeViewTransition === "liquid-flood"
+    const reveal = () => document.getAnimations().find(
+      (animation) => animation.effect?.pseudoElement === "::view-transition-new(root)" &&
+        animation.effect.getKeyframes().some((frame) => frame.clipPath?.startsWith("polygon("))
+    )
+    for (let direction = 0; direction < 2; direction++) {
+      const wasDark = root.classList.contains("dark")
+      control.click()
+      await waitFor(isFlooding, "Liquid Flood did not start")
+      await waitFor(reveal, "Liquid Flood did not animate the new snapshot")
+      await waitFor(() => root.classList.contains("dark") !== wasDark, "Page theme did not switch")
+      assert(isFlooding(), "Liquid Flood ended before the page theme switched")
+      await waitFor(() => !isFlooding(), "Liquid Flood did not clean up")
+    }
+    console.info("Liquid Flood revealed both page themes and cleaned up.")
+
+    const blackHole = document.querySelector('button[aria-label^="Black Hole"]')
+    assert(blackHole, "Black Hole control is missing")
+    blackHole.scrollIntoView({ behavior: "instant", block: "center" })
+    const wasDark = root.classList.contains("dark")
+    blackHole.click()
+    const core = () => document.querySelector("[data-black-hole-core]")
+    await waitFor(core, "Black Hole core did not appear")
+    const bounds = core().getBoundingClientRect()
+    assert(Math.abs(bounds.left + bounds.width / 2 - document.documentElement.clientWidth / 2) < 1, "Black Hole is off-center horizontally")
+    assert(Math.abs(bounds.top + bounds.height / 2 - innerHeight / 2) < 1, "Black Hole is off-center vertically")
+    await waitFor(() => document.getAnimations().some(
+      (animation) => animation.animationName === "theme-black-hole-pull" &&
+        animation.effect?.pseudoElement === "::view-transition-old(root)"
+    ), "Black Hole did not pull the old page into the center")
+    assert(root.classList.contains("dark") !== wasDark, "Black Hole did not switch the page theme")
+    await waitFor(() => !core() && !root.hasAttribute("data-theme-view-transition"), "Black Hole did not clean up")
+    console.info("Black Hole pulled the old snapshot into the viewport center and cleaned up.")
+
+    for (const [name, id, effect] of [
+      ["Glass Shutter", "glass-shutter", "shutter-pass"],
+      ["Corner Peel", "corner-peel", "corner-peel-travel"],
+    ]) {
+      const toggle = document.querySelector(`button[aria-label^="${name}"]`)
+      assert(toggle, `${name} control is missing`)
+      toggle.scrollIntoView({ behavior: "instant", block: "center" })
+      const wasDark = root.classList.contains("dark")
+      toggle.click()
+      await waitFor(() => root.dataset.themeViewTransition === id, `${name} did not start`)
+      await waitFor(() => document.getAnimations().some((animation) => animation.animationName === effect), `${name} did not animate`)
+      assert(root.classList.contains("dark") !== wasDark, `${name} did not switch the page theme`)
+      await waitFor(() => !root.hasAttribute("data-theme-view-transition"), `${name} did not clean up`)
+    }
   }
 })()

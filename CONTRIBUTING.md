@@ -50,7 +50,7 @@ pnpm lint
 pnpm typecheck
 ```
 
-For animation changes, try both light-to-dark and dark-to-light at desktop and phone widths. Check that reduced motion switches immediately. Try `quick` by passing it to the card’s `ThemeToggle` locally. With WebGL and motion enabled, run [`scripts/check-theme-motion.js`](scripts/check-theme-motion.js) in the browser console to smoke-test Gravity Well, Rainbow Star, and Glass Sweep.
+For animation changes, try both light-to-dark and dark-to-light at desktop and phone widths. Check that reduced motion switches immediately. Try `quick` by passing it to the card’s `ThemeToggle` locally. With WebGL and motion enabled, run [`scripts/check-theme-motion.js`](scripts/check-theme-motion.js) in the browser console to smoke-test the gallery’s renderers.
 
 Commit your changes on your branch, then push it to your fork:
 

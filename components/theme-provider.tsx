@@ -51,7 +51,7 @@ function ThemeHotkey() {
         return
       }
 
-      if (isTypingTarget(event.target)) {
+      if (isTypingTarget(event.target) || document.documentElement.hasAttribute("data-theme-view-transition")) {
         return
       }
 
