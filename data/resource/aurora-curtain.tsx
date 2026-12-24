@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import type { MouseEvent } from "react"
 import { flushSync } from "react-dom"
 import { GlassButton } from "@/components/liquid-glass/glass-button"
 
@@ -187,8 +188,27 @@ export function playThemeMotion(
 
 const accent = "#4acdad"
 
-export function ThemeToggle({ quick = false }: { quick?: boolean }) {
+export function ThemeToggle({ quick = false, gpu = true }: { quick?: boolean; gpu?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme()
+
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
+    const change = () => flushSync(() => setTheme(nextTheme))
+    if (!gpu || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      change()
+      return
+    }
+    try {
+      const bounds = event.currentTarget.getBoundingClientRect()
+      const point = {
+        x: (bounds.left + bounds.width / 2) / window.innerWidth,
+        y: 1 - (bounds.top + bounds.height / 2) / window.innerHeight,
+      }
+      playThemeMotion({ accent }, point, nextTheme === "dark", change, quick)
+    } catch {
+      change()
+    }
+  }
 
   return (
     <GlassButton
@@ -202,24 +222,7 @@ export function ThemeToggle({ quick = false }: { quick?: boolean }) {
         color: "CanvasText",
       }}
       icon={<><Moon className="dark:hidden" /><Sun className="hidden dark:block" /></>}
-      onClick={(event) => {
-        const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
-        const change = () => flushSync(() => setTheme(nextTheme))
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          change()
-          return
-        }
-        try {
-          const bounds = event.currentTarget.getBoundingClientRect()
-          const point = {
-            x: (bounds.left + bounds.width / 2) / window.innerWidth,
-            y: 1 - (bounds.top + bounds.height / 2) / window.innerHeight,
-          }
-          playThemeMotion({ accent }, point, nextTheme === "dark", change, quick)
-        } catch {
-          change()
-        }
-      }}
+      onClick={handleClick}
     />
   )
 }

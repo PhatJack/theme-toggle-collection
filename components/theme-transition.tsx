@@ -4,6 +4,7 @@ import { Check, Code, Copy, CopyX } from "lucide-react"
 import { useState } from "react"
 
 import { GlassCodeBlock } from "@/components/glass-code-block"
+import { GlassCommandBlock } from "@/components/glass-command-block"
 import { GlassButton, GlassCard, GlassTabs } from "@/components/liquid-glass"
 import {
   GlassDialog,
@@ -15,12 +16,25 @@ import {
 } from "@/components/liquid-glass/glass-dialog"
 import { toast } from "@/components/liquid-glass/glass-toast"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { themeVariants, type ThemeVariant, type ThemeVariantConfig } from "@/data/varitants"
+import {
+  themeVariants,
+  type ThemeVariant,
+  type ThemeVariantConfig,
+} from "@/data/varitants"
 import type { ThemeSources } from "@/lib/theme-sources"
 
-const utilityButton = "w-8 border border-[#e4dfd8] bg-[#eeeae3] px-0! text-[#292722] hover:border-[#57534d] dark:border-[#282a34] dark:bg-[#282933] dark:text-[#e7e7ef] dark:hover:border-[#bfc3d1]"
+const utilityButton =
+  "w-8 border border-[#e4dfd8] bg-[#eeeae3] px-0! text-[#292722] hover:border-[#57534d] dark:border-[#282a34] dark:bg-[#282933] dark:text-[#e7e7ef] dark:hover:border-[#bfc3d1]"
+const installGlassButton =
+  "shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/button.json"
 
-function ThemeCodeFiles({ variant, sources }: { variant: ThemeVariant; sources: ThemeSources }) {
+function ThemeCodeFiles({
+  variant,
+  sources,
+}: {
+  variant: ThemeVariant
+  sources: ThemeSources
+}) {
   const { source, example } = sources.transitions[variant]
   const [view, setView] = useState<"code" | "usage">("code")
 
@@ -38,15 +52,39 @@ function ThemeCodeFiles({ variant, sources }: { variant: ThemeVariant; sources: 
         ]}
       />
       {view === "code" ? (
-        <GlassCodeBlock key="code" {...source} />
+        <>
+          <p className="text-left text-sm font-medium">Require dependencies</p>
+          <GlassCommandBlock
+            title="Install Glass Button"
+            command={installGlassButton}
+          />
+          <p className="text-left text-sm font-medium">Source code</p>
+          <GlassCodeBlock key="code" {...source} />
+        </>
       ) : (
         <>
           <p className="text-left text-sm">
-            Make sure shadcn/ui is installed and{" "}
-            <a className="underline underline-offset-2" href="https://ui.shadcn.com/docs/dark-mode/next">
-              dark mode is configured for Next.js
+            Set up shadcn/ui and{" "}
+            <a
+              className="underline underline-offset-2"
+              href="https://ui.shadcn.com/docs/dark-mode/next"
+            >
+              dark mode for Next.js
             </a>
-            .
+            . The Glass Button installer adds <code>@ui-sdk/core</code> and{" "}
+            <code>@ui-sdk/react</code>.
+            {"sweep" in themeVariants[variant] && (
+              <>
+                {" Also install the "}
+                <a
+                  className="underline underline-offset-2"
+                  href="https://liquidglass.onemorethink.dev/docs/sweep"
+                >
+                  Liquid Glass Sweep component
+                </a>
+                .
+              </>
+            )}
           </p>
           <GlassCodeBlock key="usage" {...example} />
         </>
@@ -55,7 +93,11 @@ function ThemeCodeFiles({ variant, sources }: { variant: ThemeVariant; sources: 
   )
 }
 
-export function ThemeCodeDialog({ variant, label, sources }: {
+export function ThemeCodeDialog({
+  variant,
+  label,
+  sources,
+}: {
   variant: ThemeVariant
   label?: string
   sources: ThemeSources
@@ -70,9 +112,11 @@ export function ThemeCodeDialog({ variant, label, sources }: {
         title={action}
         size={label ? "lg" : "sm"}
         material="tinted"
-        className={label
-          ? "rounded-xl border border-[#d7d8de] bg-white text-[#17181b] dark:border-[#41424e] dark:bg-[#14151a] dark:text-[#f7f7fa]"
-          : utilityButton}
+        className={
+          label
+            ? "rounded-xl border border-[#d7d8de] bg-white text-[#17181b] dark:border-[#41424e] dark:bg-[#14151a] dark:text-[#f7f7fa]"
+            : utilityButton
+        }
         icon={<Code aria-hidden="true" />}
       >
         {label}
@@ -80,23 +124,35 @@ export function ThemeCodeDialog({ variant, label, sources }: {
       <GlassDialogContent className="w-[min(52rem,calc(100%-2rem))]!">
         <GlassDialogTitle>{name}</GlassDialogTitle>
         <ThemeCodeFiles variant={variant} sources={sources} />
-        <GlassDialogFooter><GlassDialogClose>Close</GlassDialogClose></GlassDialogFooter>
+        <GlassDialogFooter>
+          <GlassDialogClose>Close</GlassDialogClose>
+        </GlassDialogFooter>
       </GlassDialogContent>
     </GlassDialog>
   )
 }
 
-function ThemeCard({ variant, sources }: { variant: ThemeVariant; sources: ThemeSources }) {
+function ThemeCard({
+  variant,
+  sources,
+}: {
+  variant: ThemeVariant
+  sources: ThemeSources
+}) {
   const config: ThemeVariantConfig = themeVariants[variant]
   const { name, note, author } = config
   const [copy, setCopy] = useState<"idle" | "done" | "error">("idle")
   const CopyIcon = copy === "done" ? Check : copy === "error" ? CopyX : Copy
   const copyLabel =
-    copy === "error" ? `Retry copying code for ${name}` : `Copy code for ${name}`
+    copy === "error"
+      ? `Retry copying code for ${name}`
+      : `Copy code for ${name}`
 
   async function copyCode() {
     try {
-      await navigator.clipboard.writeText(sources.transitions[variant].source.code)
+      await navigator.clipboard.writeText(
+        sources.transitions[variant].source.code
+      )
       setCopy("done")
       toast.success("Code copied to clipboard")
     } catch {
@@ -109,7 +165,7 @@ function ThemeCard({ variant, sources }: { variant: ThemeVariant; sources: Theme
     <li>
       <GlassCard
         live
-        className="grid h-full min-h-65.75 grid-rows-[auto_1fr_auto] rounded-[21px] px-5 py-4.75 max-56.25:min-h-56.25 [&>span[aria-hidden]]:shadow-[0_3px_10px_rgb(20_21_26/0.1)]!"
+        className="max-56.25:min-h-56.25 grid h-full min-h-65.75 grid-rows-[auto_1fr_auto] rounded-[21px] px-5 py-4.75 [&>span[aria-hidden]]:shadow-[0_3px_10px_rgb(20_21_26/0.1)]!"
       >
         <div className="flex min-h-5.25 items-center text-[11px] font-[550] text-[#57534d] dark:text-[#bfc3d1]">
           <span>{note}</span>
@@ -123,11 +179,18 @@ function ThemeCard({ variant, sources }: { variant: ThemeVariant; sources: Theme
               {name}
             </h3>
             {author && (
-              <p className="mt-1 wrap-anywhere text-xs text-muted-foreground">
+              <p className="mt-1 text-xs wrap-anywhere text-muted-foreground">
                 By{" "}
-                {author.github
-                  ? <a href={author.github} className="rounded-sm underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring">{author.name}</a>
-                  : author.name}
+                {author.github ? (
+                  <a
+                    href={author.github}
+                    className="rounded-sm underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    {author.name}
+                  </a>
+                ) : (
+                  author.name
+                )}
               </p>
             )}
           </div>
@@ -151,7 +214,10 @@ function ThemeCard({ variant, sources }: { variant: ThemeVariant; sources: Theme
 
 export function ThemeGallery({ sources }: { sources: ThemeSources }) {
   return (
-    <ul className="grid grid-cols-3 gap-5 max-[760px]:grid-cols-2 max-[760px]:gap-3.5 max-[520px]:grid-cols-1" role="list">
+    <ul
+      className="grid grid-cols-3 gap-5 max-[760px]:grid-cols-2 max-[760px]:gap-3.5 max-[520px]:grid-cols-1"
+      role="list"
+    >
       {(Object.keys(themeVariants) as ThemeVariant[]).map((variant) => (
         <ThemeCard key={variant} variant={variant} sources={sources} />
       ))}

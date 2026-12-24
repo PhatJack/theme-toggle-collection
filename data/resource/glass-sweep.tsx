@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import type { MouseEvent } from "react"
 import { flushSync } from "react-dom"
 import { GlassButton } from "@/components/liquid-glass/glass-button"
 
@@ -50,8 +51,23 @@ export function playGlassThemeSweep(control: Element, theme: keyof typeof palett
 
 const accent = "#806bf5"
 
-export function ThemeToggle() {
+export function ThemeToggle({ gpu = true }: { gpu?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme()
+
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
+    const change = () => flushSync(() => setTheme(nextTheme))
+    if (!gpu || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      change()
+      return
+    }
+    try {
+      if (document.querySelector("[data-sweep-band]")) return
+      playGlassThemeSweep(event.currentTarget, nextTheme, change)
+    } catch {
+      change()
+    }
+  }
 
   return (
     <GlassButton
@@ -65,20 +81,7 @@ export function ThemeToggle() {
         color: "CanvasText",
       }}
       icon={<><Moon className="dark:hidden" /><Sun className="hidden dark:block" /></>}
-      onClick={(event) => {
-        const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
-        const change = () => flushSync(() => setTheme(nextTheme))
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          change()
-          return
-        }
-        try {
-          if (document.querySelector("[data-sweep-band]")) return
-          playGlassThemeSweep(event.currentTarget, nextTheme, change)
-        } catch {
-          change()
-        }
-      }}
+      onClick={handleClick}
     />
   )
 }

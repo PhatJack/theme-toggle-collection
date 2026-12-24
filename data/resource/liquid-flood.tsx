@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import type { MouseEvent } from "react"
 import { flushSync } from "react-dom"
 
 import { GlassButton } from "@/components/liquid-glass/glass-button"
@@ -84,6 +85,11 @@ export async function playLiquidFlood(control: HTMLElement, change: () => void, 
 export function ThemeToggle({ quick = false }: { quick?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme()
 
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
+    void playLiquidFlood(event.currentTarget, () => flushSync(() => setTheme(nextTheme)), quick)
+  }
+
   return (
     <GlassButton
       aria-label="Toggle theme"
@@ -96,10 +102,7 @@ export function ThemeToggle({ quick = false }: { quick?: boolean }) {
         color: "CanvasText",
       }}
       icon={<><Moon className="dark:hidden" /><Sun className="hidden dark:block" /></>}
-      onClick={(event) => {
-        const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
-        void playLiquidFlood(event.currentTarget, () => flushSync(() => setTheme(nextTheme)), quick)
-      }}
+      onClick={handleClick}
     />
   )
 }

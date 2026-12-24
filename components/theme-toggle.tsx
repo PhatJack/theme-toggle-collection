@@ -8,10 +8,10 @@ import { flushSync } from "react-dom"
 import { areGpuEffectsEnabled } from "@/components/gpu-effects-switch"
 import { GlassButton } from "@/components/liquid-glass"
 import { playBlackHole } from "@/data/resource/black-hole"
-import { playCornerPeel } from "@/data/resource/corner-peel"
 import { playDomino } from "@/data/resource/domino"
 import { playGlassShutter } from "@/data/resource/glass-shutter"
 import { playLiquidFlood } from "@/data/resource/liquid-flood"
+import { playStageCurtain } from "@/data/resource/stage-curtain"
 import { themeVariants, type ThemeVariant } from "@/data/varitants"
 
 type Theme = "light" | "dark"
@@ -20,10 +20,10 @@ const subscribeToHydration = () => () => {}
 let latestMotion = 0
 const viewTransitions = {
   "black-hole": playBlackHole,
-  "corner-peel": playCornerPeel,
   domino: (change: () => void, quick: boolean) =>
     playDomino(change, quick, "header, #intro :is(h1, p, a, button), #transitions > ul > li, footer nav > div"),
   "glass-shutter": playGlassShutter,
+  "stage-curtain": playStageCurtain,
 }
 
 function animateTheme(
@@ -31,7 +31,8 @@ function animateTheme(
   control: HTMLElement,
   theme: Theme,
   change: () => void,
-  quick: boolean
+  quick: boolean,
+  gpu: boolean
 ) {
   const motion = themeVariants[variant]
   if (document.querySelector("[data-sweep-band], [data-theme-view-transition]")) return
@@ -39,7 +40,7 @@ function animateTheme(
 
   const motionId = ++latestMotion
   if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    (!("viewTransition" in motion) && !areGpuEffectsEnabled())) {
+    (!("viewTransition" in motion) && (!gpu || !areGpuEffectsEnabled()))) {
     change()
     return
   }
@@ -88,7 +89,15 @@ function animateTheme(
     .catch(apply)
 }
 
-export function ThemeToggle({ variant, quick = false }: { variant: ThemeVariant; quick?: boolean }) {
+export function ThemeToggle({
+  variant,
+  quick = false,
+  gpu = true,
+}: {
+  variant: ThemeVariant
+  quick?: boolean
+  gpu?: boolean
+}) {
   const { resolvedTheme, setTheme } = useTheme()
   const hydrated = useSyncExternalStore(
     subscribeToHydration,
@@ -120,7 +129,7 @@ export function ThemeToggle({ variant, quick = false }: { variant: ThemeVariant;
           color: "CanvasText",
         }}
         icon={<ModeIcon aria-hidden="true" />}
-        onClick={(event) => animateTheme(variant, event.currentTarget, nextTheme, () => setTheme(nextTheme), quick)}
+        onClick={(event) => animateTheme(variant, event.currentTarget, nextTheme, () => setTheme(nextTheme), quick, gpu)}
       />
     </div>
   )

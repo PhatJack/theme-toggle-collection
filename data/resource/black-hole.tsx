@@ -92,6 +92,11 @@ export async function playBlackHole(change: () => void, quick = false) {
 export function ThemeToggle({ quick = false }: { quick?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme()
 
+  const handleClick = () => {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
+    void playBlackHole(() => flushSync(() => setTheme(nextTheme)), quick)
+  }
+
   return (
     <GlassButton
       aria-label="Toggle theme"
@@ -104,10 +109,7 @@ export function ThemeToggle({ quick = false }: { quick?: boolean }) {
         color: "CanvasText",
       }}
       icon={<><Moon className="dark:hidden" /><Sun className="hidden dark:block" /></>}
-      onClick={() => {
-        const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
-        void playBlackHole(() => flushSync(() => setTheme(nextTheme)), quick)
-      }}
+      onClick={handleClick}
     />
   )
 }

@@ -22,12 +22,13 @@ async function readTransition(variant: ThemeVariant) {
   const componentPath = `components/${variant}`
   const [source, example] = await Promise.all([
     highlight(code, `${componentPath}.tsx`),
-    usage(componentPath),
+    usage(componentPath, !("viewTransition" in themeVariants[variant])),
   ])
   return { source, example }
 }
 
-function usage(componentPath: string) {
+function usage(componentPath: string, usesWebGL: boolean) {
+  const gpuHint = usesWebGL ? '\n        {/* Set gpu={false} to skip the WebGL animation. */}' : ""
   return highlight(`"use client"
 
 import { ThemeProvider } from "next-themes"
@@ -36,8 +37,8 @@ import { ThemeToggle } from "@/${componentPath}"
 export default function Page() {
   return (
     <ThemeProvider attribute="class" defaultTheme="light">
-      <main className="grid min-h-screen place-items-center bg-white text-neutral-900 dark:bg-neutral-900 dark:text-white">
-        <ThemeToggle />
+      <main className="grid min-h-screen place-items-center bg-white text-neutral-900 dark:bg-neutral-900 dark:text-white">${gpuHint}
+        <ThemeToggle${usesWebGL ? " gpu={true}" : ""} />
       </main>
     </ThemeProvider>
   )

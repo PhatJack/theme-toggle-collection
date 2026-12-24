@@ -73,7 +73,7 @@
 
     for (const [name, id, effect] of [
       ["Glass Shutter", "glass-shutter", "shutter-pass"],
-      ["Corner Peel", "corner-peel", "corner-peel-travel"],
+      ["Stage Curtain", "stage-curtain", "stage-spotlight-sweep"],
       ["Domino", "domino", "theme-domino-down"],
     ]) {
       const toggle = document.querySelector(`button[aria-label^="${name}"]`)
@@ -83,7 +83,7 @@
       toggle.click()
       await waitFor(() => root.dataset.themeViewTransition === id, `${name} did not start`)
       await waitFor(() => document.getAnimations().some((animation) => animation.animationName === effect), `${name} did not animate`)
-      assert(root.classList.contains("dark") !== wasDark, `${name} did not switch the page theme`)
+      await waitFor(() => root.classList.contains("dark") !== wasDark, `${name} did not switch the page theme`)
       if (id === "domino") {
         assert(getComputedStyle(root, "::view-transition-old(root)").display === "none", "Domino showed the old page outside the flipping blocks")
       }

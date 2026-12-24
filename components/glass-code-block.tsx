@@ -2,7 +2,7 @@
 
 import { Copy } from "lucide-react"
 
-import { GlassActionButton } from "@/components/liquid-glass"
+import { GlassActionButton, GlassCard } from "@/components/liquid-glass"
 import { toast } from "@/components/liquid-glass/glass-toast"
 import { cn } from "@/lib/utils"
 
@@ -16,11 +16,18 @@ export type GlassCodeBlockProps = {
 }
 
 export function GlassCodeBlock({ code, title, language, className, highlightedHtml }: GlassCodeBlockProps) {
+  const caption = title ?? language ?? "Code"
+
   return (
-    <figure className={cn("min-w-0 text-card-foreground", className)}>
-      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border bg-muted px-4 py-2">
+    <GlassCard
+      role="figure"
+      aria-label={caption}
+      material="tinted"
+      className={cn("min-w-0 overflow-hidden rounded-2xl text-card-foreground [&>span[aria-hidden=true]]:shadow-none!", className)}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border bg-muted px-4 py-2">
         <span className="min-w-0 wrap-anywhere text-sm font-medium">
-          {title ?? language ?? "Code"}
+          {caption}
           {title && language && <span className="ml-2 text-xs text-muted-foreground">{language}</span>}
         </span>
         <GlassActionButton
@@ -41,14 +48,14 @@ export function GlassCodeBlock({ code, title, language, className, highlightedHt
         >
           Copy code
         </GlassActionButton>
-      </figcaption>
+      </div>
       <div
         role="region"
         aria-label={title ? `${title} code` : "Code sample"}
         tabIndex={0}
-        className="max-h-96 overflow-auto rounded-b-xl p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="max-h-96 overflow-x-hidden overflow-y-auto p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
-        <pre className="text-left font-mono text-sm leading-relaxed">
+        <pre className="wrap-anywhere text-left font-mono text-sm leading-relaxed whitespace-pre-wrap">
           {highlightedHtml === undefined ? <code>{code}</code> : (
             <code
               className="[&>span]:text-(--shiki-light) dark:[&>span]:text-(--shiki-dark)"
@@ -57,6 +64,6 @@ export function GlassCodeBlock({ code, title, language, className, highlightedHt
           )}
         </pre>
       </div>
-    </figure>
+    </GlassCard>
   )
 }

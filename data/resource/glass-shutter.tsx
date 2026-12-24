@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { flushSync } from "react-dom"
 
-import { GlassButton } from "@/components/liquid-glass"
+import { GlassButton } from "@/components/liquid-glass/glass-button"
 
 const accent = "#9d86ff"
 
@@ -90,6 +90,11 @@ export async function playGlassShutter(change: () => void, quick = false) {
 export function ThemeToggle({ quick = false }: { quick?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme()
 
+  const handleClick = () => {
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
+    void playGlassShutter(() => flushSync(() => setTheme(nextTheme)), quick)
+  }
+
   return (
     <GlassButton
       aria-label="Toggle theme"
@@ -102,10 +107,7 @@ export function ThemeToggle({ quick = false }: { quick?: boolean }) {
         color: "CanvasText",
       }}
       icon={<><Moon className="dark:hidden" /><Sun className="hidden dark:block" /></>}
-      onClick={() => {
-        const nextTheme = resolvedTheme === "dark" ? "light" : "dark"
-        void playGlassShutter(() => flushSync(() => setTheme(nextTheme)), quick)
-      }}
+      onClick={handleClick}
     />
   )
 }

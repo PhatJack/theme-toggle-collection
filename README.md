@@ -38,7 +38,7 @@ Open [localhost:3000](http://localhost:3000) to try the transitions. Press **D**
 | Glass Sweep | `glass-sweep` | Top-down color band |
 | Glass Squeegee | `glass-squeegee` | Narrow refracting lens that wipes from top to bottom |
 | Glass Shutter | `glass-shutter` | Two glass panels meet in the center and open onto the new theme |
-| Corner Peel | `corner-peel` | A curved glass rim peels diagonally from the top-left corner |
+| Stage Curtain | `stage-curtain` | Velvet curtains close, a spotlight sweeps across, then the curtains open on the new theme |
 | Liquid Flood | `liquid-flood` | Wavy reveal that expands from the switch to fill the viewport |
 | Black Hole | `black-hole` | The old theme spirals into a black hole at the center of the viewport |
 | Domino | `domino` | Visible blocks tip forward in sequence and rise in the new theme |
@@ -68,6 +68,9 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `variant` | `ThemeVariant` | Required | Selects an effect from the catalog. |
 | `quick` | `boolean` | `false` | Shortens the selected effect. Glass Sweep uses its own timing. |
+| `gpu` | `boolean` | `true` | Pass `gpu={false}` to switch themes immediately for WebGL effects. This prop is also available in the copied Three.js and Glass Sweep/Squeegee components. |
+
+The gallery’s **GPU effects** switch can also disable WebGL animations. View Transition effects keep their animation.
 
 ## Local Development
 

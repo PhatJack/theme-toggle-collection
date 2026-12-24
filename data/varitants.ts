@@ -11,7 +11,7 @@ export type ThemeVariantConfig = {
 } & (
   | ThemeMotion
   | { sweep: "glass-sweep" | "glass-squeegee" }
-  | { viewTransition: "liquid-flood" | "black-hole" | "glass-shutter" | "corner-peel" | "domino" }
+  | { viewTransition: "liquid-flood" | "black-hole" | "glass-shutter" | "stage-curtain" | "domino" }
 )
 
 // Register new effects here. The gallery renders one card per variant.
@@ -19,7 +19,7 @@ export const themeVariants = {
   "glass-sweep": { name: "Glass Sweep", note: "Top-down color band", accent: "#806bf5", sweep: "glass-sweep" },
   "glass-squeegee": { name: "Glass Squeegee", note: "Top-down refracting lens", accent: "#42b9d8", sweep: "glass-squeegee" },
   "glass-shutter": { name: "Glass Shutter", note: "Panels close and reopen", accent: "#9d86ff", viewTransition: "glass-shutter" },
-  "corner-peel": { name: "Corner Peel", note: "Curved diagonal reveal", accent: "#dd92cb", viewTransition: "corner-peel" },
+  "stage-curtain": { name: "Stage Curtain", note: "Velvet curtains and a sweeping spotlight", accent: "#d46785", viewTransition: "stage-curtain" },
   "liquid-flood": { name: "Liquid Flood", note: "Expanding liquid reveal", accent: "#8f7cff", viewTransition: "liquid-flood" },
   "black-hole": { name: "Black Hole", note: "Full-page spiral collapse", accent: "#ff9d3c", viewTransition: "black-hole" },
   domino: { name: "Domino", note: "Staggered forward flips", accent: "#e17a5c", viewTransition: "domino" },
