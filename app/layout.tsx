@@ -23,7 +23,7 @@ const description =
 const socialImage = { url: "/meta-img.webp", alt: "Theme Flow preview" }
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://theme-toggle-collection.vercel.app"),
+  metadataBase: new URL("https://theme-flow.vercel.app/"),
   title,
   description,
   alternates: { canonical: "/" },
