@@ -14,8 +14,13 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Afterlight — Theme transitions",
-  description: "Try nine full-page theme transitions built with Three.js and Liquid Glass UI.",
+  title: "Theme Flow",
+  description: "Try ten full-page theme transitions built with Three.js and Liquid Glass UI.",
+  icons: {
+    icon: { url: "/favicons/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+    apple: { url: "/favicons/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+  },
+  manifest: "/favicons/site.webmanifest",
 }
 
 export default function RootLayout({
@@ -30,7 +35,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased font-sans motion-safe:scroll-smooth", fontMono.variable, inter.variable)}
     >
-      <body className="bg-white text-[#292722] dark:bg-[#14151a] dark:text-[#e7e7ef]">
+      <body className="bg-white bg-linear-to-br from-[#a75000]/10 via-[#a1388d]/8 to-[#4356ba]/12 text-[#292722] dark:bg-[#14151a] dark:bg-none dark:text-[#e7e7ef]">
         <ThemeProvider defaultTheme="light">
           <Providers>{children}</Providers>
         </ThemeProvider>

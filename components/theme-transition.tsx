@@ -14,59 +14,43 @@ import {
   GlassDialogTrigger,
 } from "@/components/liquid-glass/glass-dialog"
 import { toast } from "@/components/liquid-glass/glass-toast"
-import { ThemeToggle, themeVariants, type ThemeVariant } from "@/components/theme-toggle"
-
-type ThemeSources = { component: string; renderer: string; sweep: string }
+import { ThemeToggle } from "@/components/theme-toggle"
+import { themeVariants, type ThemeVariant, type ThemeVariantConfig } from "@/data/varitants"
+import type { ThemeSources } from "@/lib/theme-sources"
 
 const utilityButton = "w-8 border border-[#e4dfd8] bg-[#eeeae3] px-0! text-[#292722] hover:border-[#57534d] dark:border-[#282a34] dark:bg-[#282933] dark:text-[#e7e7ef] dark:hover:border-[#bfc3d1]"
 
 function ThemeCodeFiles({ variant, sources }: { variant: ThemeVariant; sources: ThemeSources }) {
-  const files = {
-    component: { title: "components/theme-toggle.tsx", language: "TSX", code: sources.component },
-    renderer: "sweep" in themeVariants[variant]
-      ? { title: "lib/glass-theme-sweep.ts", language: "TS", code: sources.sweep }
-      : { title: "lib/three-theme-motion.ts", language: "TS", code: sources.renderer },
-    usage: {
-      title: "app/page.tsx",
-      language: "TSX",
-      code: `"use client"
-
-// Requires the Liquid Glass UI kit, next-themes, lucide-react, and three.
-import { ThemeProvider } from "next-themes"
-import { GlassSurfaceProvider } from "@/components/liquid-glass/glass-surface"
-import { ThemeToggle } from "@/components/theme-toggle"
-
-export default function Example() {
-  return (
-    <ThemeProvider attribute="class" defaultTheme="light">
-      <GlassSurfaceProvider surface="liquid">
-        <main className="grid min-h-screen place-items-center [background:Canvas] text-[CanvasText]">
-          <ThemeToggle variant="${variant}" />
-        </main>
-      </GlassSurfaceProvider>
-    </ThemeProvider>
-  )
-}
-`,
-    },
-  }
-  const [file, setFile] = useState<keyof typeof files>("component")
+  const { source, example } = sources.transitions[variant]
+  const [view, setView] = useState<"code" | "usage">("code")
 
   return (
-    <div className="grid min-h-0 gap-3 overflow-y-auto">
+    <div className="grid min-h-0 min-w-0 grid-cols-1 gap-3 overflow-x-hidden overflow-y-auto">
       <GlassTabs
         aria-label="Code view"
         size="sm"
         className="w-fit"
-        value={file}
-        onValueChange={setFile}
+        value={view}
+        onValueChange={setView}
         options={[
-          { value: "component", label: "Switch" },
-          { value: "renderer", label: "Renderer" },
+          { value: "code", label: "Code" },
           { value: "usage", label: "Usage" },
         ]}
       />
-      <GlassCodeBlock key={file} {...files[file]} />
+      {view === "code" ? (
+        <GlassCodeBlock key="code" {...source} />
+      ) : (
+        <>
+          <p className="text-left text-sm">
+            Make sure shadcn/ui is installed and{" "}
+            <a className="underline underline-offset-2" href="https://ui.shadcn.com/docs/dark-mode/next">
+              dark mode is configured for Next.js
+            </a>
+            .
+          </p>
+          <GlassCodeBlock key="usage" {...example} />
+        </>
+      )}
     </div>
   )
 }
@@ -103,15 +87,16 @@ export function ThemeCodeDialog({ variant, label, sources }: {
 }
 
 function ThemeCard({ variant, sources }: { variant: ThemeVariant; sources: ThemeSources }) {
-  const { name, note } = themeVariants[variant]
+  const config: ThemeVariantConfig = themeVariants[variant]
+  const { name, note, author } = config
   const [copy, setCopy] = useState<"idle" | "done" | "error">("idle")
   const CopyIcon = copy === "done" ? Check : copy === "error" ? CopyX : Copy
   const copyLabel =
-    copy === "error" ? `Retry copying switch source for ${name}` : `Copy switch source for ${name}`
+    copy === "error" ? `Retry copying code for ${name}` : `Copy code for ${name}`
 
   async function copyCode() {
     try {
-      await navigator.clipboard.writeText(sources.component)
+      await navigator.clipboard.writeText(sources.transitions[variant].source.code)
       setCopy("done")
       toast.success("Code copied to clipboard")
     } catch {
@@ -122,17 +107,30 @@ function ThemeCard({ variant, sources }: { variant: ThemeVariant; sources: Theme
 
   return (
     <li>
-      <GlassCard className="grid h-full min-h-[263px] grid-rows-[auto_1fr_auto] rounded-[21px] px-5 py-[19px] max-[520px]:min-h-[225px] [&>span[aria-hidden]]:shadow-[0_3px_10px_rgb(20_21_26/0.1)]!">
-        <div className="flex min-h-[21px] items-center text-[11px] font-[550] text-[#57534d] dark:text-[#bfc3d1]">
+      <GlassCard
+        live
+        className="grid h-full min-h-65.75 grid-rows-[auto_1fr_auto] rounded-[21px] px-5 py-4.75 max-56.25:min-h-56.25 [&>span[aria-hidden]]:shadow-[0_3px_10px_rgb(20_21_26/0.1)]!"
+      >
+        <div className="flex min-h-5.25 items-center text-[11px] font-[550] text-[#57534d] dark:text-[#bfc3d1]">
           <span>{note}</span>
         </div>
-        <div className="grid min-h-[146px] place-items-center">
+        <div className="grid min-h-36.5 place-items-center">
           <ThemeToggle variant={variant} />
         </div>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="w-fit rounded-full border border-[#e4dfd8] bg-[#eeeae3] px-[11px] py-[3px] text-[11px]/[14px] font-semibold text-[#292722] dark:border-[#282a34] dark:bg-[#282933] dark:text-[#e7e7ef]">
-            {name}
-          </h3>
+          <div className="min-w-0">
+            <h3 className="w-fit rounded-full border border-[#e4dfd8] bg-[#eeeae3] px-2.75 py-0.75 text-[11px]/[14px] font-semibold text-[#292722] dark:border-[#282a34] dark:bg-[#282933] dark:text-[#e7e7ef]">
+              {name}
+            </h3>
+            {author && (
+              <p className="mt-1 wrap-anywhere text-xs text-muted-foreground">
+                By{" "}
+                {author.github
+                  ? <a href={author.github} className="rounded-sm underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring">{author.name}</a>
+                  : author.name}
+              </p>
+            )}
+          </div>
           <div className="flex shrink-0 items-center gap-2">
             <GlassButton
               aria-label={copyLabel}

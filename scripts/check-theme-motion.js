@@ -1,4 +1,4 @@
-// Run in the browser console on Afterlight with WebGL and motion enabled.
+// Run in the browser console on Theme Flow with WebGL and motion enabled.
 ;(async () => {
   const assert = (condition, message) => {
     if (!condition) throw new Error(message)
@@ -14,6 +14,7 @@
   const root = document.documentElement
   for (const [name, selector] of [
     ["Gravity Well", 'canvas[data-theme-motion="1"]'],
+    ["Rainbow Star", 'canvas[data-theme-motion="8"]'],
     ["Glass Sweep", "canvas[data-sweep-band]"],
   ]) {
     const wasDark = root.classList.contains("dark")

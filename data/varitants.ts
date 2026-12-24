@@ -1,0 +1,27 @@
+import type { ThemeMotion } from "@/lib/three-theme-motion"
+
+export type ThemeVariantConfig = {
+  name: string
+  note: string
+  accent: string
+  author?: {
+    name: string
+    github?: `https://github.com/${string}`
+  }
+} & (ThemeMotion | { sweep: true })
+
+// Register new effects here. The gallery renders one card per variant.
+export const themeVariants = {
+  "glass-sweep": { name: "Glass Sweep", note: "Top-down color band", accent: "#806bf5", sweep: true },
+  "prism-fold": { name: "Prism Fold", note: "Prismatic panels", effect: 0, accent: "#a478ff" },
+  "gravity-well": { name: "Gravity Well", note: "Spiral distortion", effect: 1, accent: "#677afa" },
+  "aurora-curtain": { name: "Aurora Curtain", note: "Light ribbons", effect: 2, accent: "#4acdad" },
+  "diamond-grid": { name: "Diamond Grid", note: "Reflective facets", effect: 3, accent: "#c37cff" },
+  "ink-bloom": { name: "Ink Bloom", note: "Turbulent ink", effect: 4, accent: "#e766a7" },
+  "orbit-rings": { name: "Orbit Rings", note: "Interference waves", effect: 5, accent: "#50bde8" },
+  "pixel-drift": { name: "Pixel Drift", note: "Voxel tiles", effect: 6, accent: "#e99a55" },
+  kaleidoscope: { name: "Kaleidoscope", note: "Mirrored spectrum", effect: 7, accent: "#e57be2" },
+  "rainbow-star": { name: "Rainbow Star", note: "Growing shooting star", effect: 8, accent: "#ffb547" },
+} as const satisfies Record<string, ThemeVariantConfig>
+
+export type ThemeVariant = keyof typeof themeVariants
