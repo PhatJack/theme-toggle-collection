@@ -4,7 +4,7 @@ import { join } from "node:path"
 import type { Metadata } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
-import "./tailwind.css"
+import "./global.css"
 import Providers from "./providers"
 import { SiteFooter } from "@/components/site-footer"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -19,7 +19,7 @@ const fontMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Theme Flow",
-  description: "Try fifteen full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.",
+  description: "Try sixteen full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.",
   icons: {
     icon: { url: "/favicons/favicon-96x96.png", type: "image/png", sizes: "96x96" },
     apple: { url: "/favicons/apple-touch-icon.png", type: "image/png", sizes: "180x180" },

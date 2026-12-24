@@ -1,4 +1,4 @@
-// Run in the browser console on Theme Flow with WebGL and motion enabled.
+// Run in the browser console on Theme Flow with GPU effects, WebGL, and motion enabled.
 ;(async () => {
   const assert = (condition, message) => {
     if (!condition) throw new Error(message)
@@ -12,6 +12,8 @@
   }
 
   const root = document.documentElement
+  const gpuSwitch = document.querySelector('#transitions [role="switch"]')
+  assert(gpuSwitch?.getAttribute("aria-checked") === "true", "Turn on GPU effects before running the WebGL checks")
   for (const [name, selector] of [
     ["Gravity Well", 'canvas[data-theme-motion="1"]'],
     ["Rainbow Star", 'canvas[data-theme-motion="8"]'],
@@ -72,6 +74,7 @@
     for (const [name, id, effect] of [
       ["Glass Shutter", "glass-shutter", "shutter-pass"],
       ["Corner Peel", "corner-peel", "corner-peel-travel"],
+      ["Domino", "domino", "theme-domino-down"],
     ]) {
       const toggle = document.querySelector(`button[aria-label^="${name}"]`)
       assert(toggle, `${name} control is missing`)
@@ -81,6 +84,9 @@
       await waitFor(() => root.dataset.themeViewTransition === id, `${name} did not start`)
       await waitFor(() => document.getAnimations().some((animation) => animation.animationName === effect), `${name} did not animate`)
       assert(root.classList.contains("dark") !== wasDark, `${name} did not switch the page theme`)
+      if (id === "domino") {
+        assert(getComputedStyle(root, "::view-transition-old(root)").display === "none", "Domino showed the old page outside the flipping blocks")
+      }
       await waitFor(() => !root.hasAttribute("data-theme-view-transition"), `${name} did not clean up`)
     }
   }

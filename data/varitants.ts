@@ -11,7 +11,7 @@ export type ThemeVariantConfig = {
 } & (
   | ThemeMotion
   | { sweep: "glass-sweep" | "glass-squeegee" }
-  | { viewTransition: "liquid-flood" | "black-hole" | "glass-shutter" | "corner-peel" }
+  | { viewTransition: "liquid-flood" | "black-hole" | "glass-shutter" | "corner-peel" | "domino" }
 )
 
 // Register new effects here. The gallery renders one card per variant.
@@ -22,6 +22,7 @@ export const themeVariants = {
   "corner-peel": { name: "Corner Peel", note: "Curved diagonal reveal", accent: "#dd92cb", viewTransition: "corner-peel" },
   "liquid-flood": { name: "Liquid Flood", note: "Expanding liquid reveal", accent: "#8f7cff", viewTransition: "liquid-flood" },
   "black-hole": { name: "Black Hole", note: "Full-page spiral collapse", accent: "#ff9d3c", viewTransition: "black-hole" },
+  domino: { name: "Domino", note: "Staggered forward flips", accent: "#e17a5c", viewTransition: "domino" },
   "prism-fold": { name: "Prism Fold", note: "Prismatic panels", effect: 0, accent: "#a478ff" },
   "gravity-well": { name: "Gravity Well", note: "Spiral distortion", effect: 1, accent: "#677afa" },
   "aurora-curtain": { name: "Aurora Curtain", note: "Light ribbons", effect: 2, accent: "#4acdad" },

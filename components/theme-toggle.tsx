@@ -5,9 +5,11 @@ import { useTheme } from "next-themes"
 import { useSyncExternalStore } from "react"
 import { flushSync } from "react-dom"
 
+import { areGpuEffectsEnabled } from "@/components/gpu-effects-switch"
 import { GlassButton } from "@/components/liquid-glass"
 import { playBlackHole } from "@/data/resource/black-hole"
 import { playCornerPeel } from "@/data/resource/corner-peel"
+import { playDomino } from "@/data/resource/domino"
 import { playGlassShutter } from "@/data/resource/glass-shutter"
 import { playLiquidFlood } from "@/data/resource/liquid-flood"
 import { themeVariants, type ThemeVariant } from "@/data/varitants"
@@ -19,6 +21,8 @@ let latestMotion = 0
 const viewTransitions = {
   "black-hole": playBlackHole,
   "corner-peel": playCornerPeel,
+  domino: (change: () => void, quick: boolean) =>
+    playDomino(change, quick, "header, #intro :is(h1, p, a, button), #transitions > ul > li, footer nav > div"),
   "glass-shutter": playGlassShutter,
 }
 
@@ -34,7 +38,8 @@ function animateTheme(
   if (("sweep" in motion || "viewTransition" in motion) && document.querySelector("canvas[data-theme-motion]")) return
 
   const motionId = ++latestMotion
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    (!("viewTransition" in motion) && !areGpuEffectsEnabled())) {
     change()
     return
   }
@@ -49,13 +54,19 @@ function animateTheme(
     return
   }
 
+  const playWebGL = (play: () => void) => {
+    if (motionId !== latestMotion) return
+    if (areGpuEffectsEnabled()) play()
+    else apply()
+  }
+
   if ("sweep" in motion) {
     const play = motion.sweep === "glass-squeegee"
       ? import("@/data/resource/glass-squeegee").then(({ playGlassSqueegee }) => {
-        if (motionId === latestMotion) playGlassSqueegee(control, apply, quick)
+        playWebGL(() => playGlassSqueegee(control, apply, quick))
       })
       : import("@/data/resource/glass-sweep").then(({ playGlassThemeSweep }) => {
-        if (motionId === latestMotion) playGlassThemeSweep(control, theme, apply)
+        playWebGL(() => playGlassThemeSweep(control, theme, apply))
       })
     void play.catch(apply)
     return
@@ -72,9 +83,7 @@ function animateTheme(
     import(`../data/resource/${variant}.tsx`),
   ])
     .then(([{ playThemeMotion }, { fragmentShader, commitAt }]) => {
-      if (motionId === latestMotion) {
-        playThemeMotion(motion, fragmentShader, commitAt, point, theme === "dark", apply, quick)
-      }
+      playWebGL(() => playThemeMotion(motion, fragmentShader, commitAt, point, theme === "dark", apply, quick))
     })
     .catch(apply)
 }

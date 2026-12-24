@@ -2,7 +2,7 @@
   <img src="public/logo.webp" alt="" width="160" />
   <h1>Theme Flow</h1>
   <p><strong>Switch between light and dark, your way.</strong></p>
-  <p>Fifteen interactive, full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.</p>
+  <p>Sixteen interactive, full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.</p>
   <p>
     <a href="https://github.com/PhatJack/theme-toggle-collection/stargazers"><img src="https://img.shields.io/github/stars/PhatJack/theme-toggle-collection?style=flat" alt="GitHub stars" /></a>
     <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-16-000000?logo=next.js" alt="Next.js 16" /></a>
@@ -41,6 +41,7 @@ Open [localhost:3000](http://localhost:3000) to try the transitions. Press **D**
 | Corner Peel | `corner-peel` | A curved glass rim peels diagonally from the top-left corner |
 | Liquid Flood | `liquid-flood` | Wavy reveal that expands from the switch to fill the viewport |
 | Black Hole | `black-hole` | The old theme spirals into a black hole at the center of the viewport |
+| Domino | `domino` | Visible blocks tip forward in sequence and rise in the new theme |
 | Prism Fold | `prism-fold` | Prismatic panels |
 | Gravity Well | `gravity-well` | Spiral distortion |
 | Aurora Curtain | `aurora-curtain` | Light ribbons |
