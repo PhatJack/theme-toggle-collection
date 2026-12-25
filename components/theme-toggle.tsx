@@ -9,6 +9,7 @@ import { areGpuEffectsEnabled } from "@/components/gpu-effects-switch"
 import { GlassButton } from "@/components/liquid-glass"
 import { playBlackHole } from "@/data/resource/black-hole"
 import { playDomino } from "@/data/resource/domino"
+import { playFlameOn } from "@/data/resource/flame-on"
 import { playGlassShutter } from "@/data/resource/glass-shutter"
 import { playLiquidFlood } from "@/data/resource/liquid-flood"
 import type { LiquidDragPosition } from "@/data/resource/liquid-drag"
@@ -23,6 +24,7 @@ const viewTransitions = {
   "black-hole": playBlackHole,
   domino: (change: () => void, quick: boolean) =>
     playDomino(change, quick, "header, #intro :is(h1, p, a, button), #transitions > ul > li, footer nav > div"),
+  "flame-on": playFlameOn,
   "glass-shutter": playGlassShutter,
   "stage-curtain": playStageCurtain,
 }

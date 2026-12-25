@@ -43,6 +43,18 @@
   }
 
   if (typeof document.startViewTransition === "function") {
+    const flameToggle = document.querySelector('button[aria-label^="Flame On"]')
+    assert(flameToggle, "Flame On control is missing")
+    flameToggle.scrollIntoView({ behavior: "instant", block: "center" })
+    const darkBeforeFlame = root.classList.contains("dark")
+    const fire = () => document.querySelector('canvas[data-theme-motion="flame-on"]')
+    const fireEdge = () => Number(root.style.getPropertyValue("--flame-on-clip").match(/100\.000% (-?\d+\.\d+)px/)?.[1])
+    flameToggle.click()
+    await waitFor(() => fire() && fireEdge() > innerHeight / 2, "Flame On did not ignite near the bottom")
+    await waitFor(() => fire() && fireEdge() < innerHeight / 4, "Flame On did not climb toward the top")
+    await waitFor(() => !fire() && !root.hasAttribute("data-theme-view-transition"), "Flame On did not clean up")
+    assert(root.classList.contains("dark") !== darkBeforeFlame, "Flame On did not switch the page theme")
+
     const control = document.querySelector('button[aria-label^="Liquid Flood"]')
     assert(control, "Liquid Flood control is missing")
     control.scrollIntoView({ behavior: "instant", block: "center" })

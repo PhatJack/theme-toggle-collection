@@ -2,7 +2,7 @@
   <img src="public/logo.webp" alt="" width="160" />
   <h1>Theme Flow</h1>
   <p><strong>Switch between light and dark, your way.</strong></p>
-  <p>17 interactive, full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.</p>
+  <p>18 interactive, full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.</p>
   <p>
     <a href="https://github.com/PhatJack/theme-toggle-collection/stargazers"><img src="https://img.shields.io/github/stars/PhatJack/theme-toggle-collection?style=flat" alt="GitHub stars" /></a>
     <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-16-000000?logo=next.js" alt="Next.js 16" /></a>
@@ -35,6 +35,7 @@ Open [localhost:3000](http://localhost:3000) to try the transitions. Press **D**
 
 | Transition | Variant | Effect |
 | --- | --- | --- |
+| Flame On | `flame-on` | Fire rises from the bottom and reveals the new theme behind it |
 | Liquid Drag | `liquid-drag` | A curved lens bends page content and splits colors along the theme boundary |
 | Glass Sweep | `glass-sweep` | Top-down color band |
 | Glass Squeegee | `glass-squeegee` | Narrow refracting lens that wipes from top to bottom |
