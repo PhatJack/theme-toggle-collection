@@ -22,13 +22,15 @@ async function readTransition(variant: ThemeVariant) {
   const componentPath = `components/${variant}`
   const [source, example] = await Promise.all([
     highlight(code, `${componentPath}.tsx`),
-    usage(componentPath, !("viewTransition" in themeVariants[variant])),
+    usage(variant, componentPath),
   ])
   return { source, example }
 }
 
-function usage(componentPath: string, usesWebGL: boolean) {
+function usage(variant: ThemeVariant, componentPath: string) {
+  const usesWebGL = !("viewTransition" in themeVariants[variant])
   const gpuHint = usesWebGL ? '\n        {/* Set gpu={false} to skip the WebGL animation. */}' : ""
+  const position = variant === "liquid-drag" ? ' position="top"' : ""
   return highlight(`"use client"
 
 import { ThemeProvider } from "next-themes"
@@ -38,7 +40,7 @@ export default function Page() {
   return (
     <ThemeProvider attribute="class" defaultTheme="light">
       <main className="grid min-h-screen place-items-center bg-white text-neutral-900 dark:bg-neutral-900 dark:text-white">${gpuHint}
-        <ThemeToggle${usesWebGL ? " gpu={true}" : ""} />
+        <ThemeToggle${usesWebGL ? " gpu={true}" : ""}${position} />
       </main>
     </ThemeProvider>
   )

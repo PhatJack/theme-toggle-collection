@@ -43,11 +43,17 @@ export const fragmentShader = `
 
     // Folded diamond faces turn on in staggered rows.
     vec2 grid = vec2(p.x + p.y, p.x - p.y) * 11.0;
+    vec2 cell = floor(grid);
     vec2 face = fract(grid) - 0.5;
-    float field = (uv.x + 1.0 - uv.y) * 0.46 + 0.12 * hash(floor(grid));
-    float light = 0.32 + 0.50 * step(face.y, face.x);
-    light *= 0.8 + 0.2 * (1.0 - abs(face.y) * 2.0);
-    float hue = hash(floor(grid)) * 2.0;
+    float seed = hash(cell);
+    float field = (uv.x + 1.0 - uv.y) * 0.46 + 0.12 * seed;
+
+    // Four triangular faces catch the moving light at different angles.
+    float xFacet = step(abs(face.y), abs(face.x));
+    vec2 normal = mix(vec2(0.0, sign(face.y)), vec2(sign(face.x), 0.0), xFacet);
+    float light = dot(normal, vec2(-0.34, 0.22));
+    float rim = max(abs(face.x), abs(face.y));
+    float bevel = smoothstep(0.455, 0.49, rim);
 
     // The canvas fully covers the page while the real DOM switches theme.
     float coverage = smoothstep(0.0, 0.46, t) - smoothstep(0.54, 1.0, t);
@@ -57,11 +63,22 @@ export const fragmentShader = `
     float alpha = smoothstep(-0.085, 0.045, edge);
     float highlight = exp(-36.0 * abs(edge + 0.015));
 
+    // ponytail: Shade flat facets with a moving light band. Add refraction if live page distortion is needed.
+    float sweep = uv.x + (1.0 - uv.y) * 0.6 - mix(-0.35, 1.95, t);
+    float reflection = sweep + light * 0.22 + seed * 0.08;
+    float shine = exp(-950.0 * reflection * reflection);
+    float hue = seed * 3.0 + light * 5.0 + reflection * 20.0;
     vec3 spectrum = 0.58 + 0.42 * cos(hue + vec3(0.0, 2.1, 4.2));
     vec3 base = mix(vec3(0.88, 0.90, 0.98), vec3(0.009, 0.018, 0.055), uDark);
-    vec3 pigment = mix(uAccent, spectrum, 0.32);
-    vec3 color = mix(base, pigment, 0.28 + 0.56 * light);
-    color += vec3(0.35, 0.44, 0.65) * highlight;
+    vec3 pigment = mix(uAccent, spectrum, 0.38);
+    vec3 color = mix(base, pigment, 0.48 + light * 0.6);
+    color *= 0.69 + light * 0.6 + rim * 0.35;
+    color += mix(spectrum, vec3(0.87, 0.94, 1.0), 0.75) * (shine * 0.7 + highlight * 0.25);
+    color += mix(spectrum, vec3(0.83, 0.92, 1.0), 0.5) * bevel * (0.14 + 0.38 * shine);
+
+    vec2 glint = abs(face - vec2(-0.36, 0.32));
+    float sparkle = exp(-min(dot(glint, vec2(27.0, 105.0)), dot(glint, vec2(105.0, 27.0))));
+    color += vec3(0.88, 0.95, 1.0) * sparkle * shine * step(0.74, seed) * 1.8;
     gl_FragColor = vec4(color, alpha);
     #include <colorspace_fragment>
   }

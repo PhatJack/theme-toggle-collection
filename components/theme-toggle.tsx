@@ -11,6 +11,7 @@ import { playBlackHole } from "@/data/resource/black-hole"
 import { playDomino } from "@/data/resource/domino"
 import { playGlassShutter } from "@/data/resource/glass-shutter"
 import { playLiquidFlood } from "@/data/resource/liquid-flood"
+import type { LiquidDragPosition } from "@/data/resource/liquid-drag"
 import { playStageCurtain } from "@/data/resource/stage-curtain"
 import { themeVariants, type ThemeVariant } from "@/data/varitants"
 
@@ -32,11 +33,12 @@ function animateTheme(
   theme: Theme,
   change: () => void,
   quick: boolean,
-  gpu: boolean
+  gpu: boolean,
+  position?: LiquidDragPosition,
 ) {
   const motion = themeVariants[variant]
   if (document.querySelector("[data-sweep-band], [data-theme-view-transition]")) return
-  if (("sweep" in motion || "viewTransition" in motion) && document.querySelector("canvas[data-theme-motion]")) return
+  if (("sweep" in motion || "viewTransition" in motion || "refraction" in motion) && document.querySelector("canvas[data-theme-motion]")) return
 
   const motionId = ++latestMotion
   if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -73,6 +75,13 @@ function animateTheme(
     return
   }
 
+  if ("refraction" in motion) {
+    void import("@/data/resource/liquid-drag")
+      .then(({ playLiquidDrag }) => playWebGL(() => void playLiquidDrag(control, theme, apply, quick, position)))
+      .catch(apply)
+    return
+  }
+
   const bounds = control.getBoundingClientRect()
   const point = {
     x: (bounds.left + bounds.width / 2) / innerWidth,
@@ -93,11 +102,14 @@ export function ThemeToggle({
   variant,
   quick = false,
   gpu = true,
+  position,
 }: {
-  variant: ThemeVariant
   quick?: boolean
   gpu?: boolean
-}) {
+} & (
+  | { variant: "liquid-drag"; position?: LiquidDragPosition }
+  | { variant: Exclude<ThemeVariant, "liquid-drag">; position?: never }
+)) {
   const { resolvedTheme, setTheme } = useTheme()
   const hydrated = useSyncExternalStore(
     subscribeToHydration,
@@ -129,7 +141,7 @@ export function ThemeToggle({
           color: "CanvasText",
         }}
         icon={<ModeIcon aria-hidden="true" />}
-        onClick={(event) => animateTheme(variant, event.currentTarget, nextTheme, () => setTheme(nextTheme), quick, gpu)}
+        onClick={(event) => animateTheme(variant, event.currentTarget, nextTheme, () => setTheme(nextTheme), quick, gpu, position)}
       />
     </div>
   )

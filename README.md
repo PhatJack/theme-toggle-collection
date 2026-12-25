@@ -2,7 +2,7 @@
   <img src="public/logo.webp" alt="" width="160" />
   <h1>Theme Flow</h1>
   <p><strong>Switch between light and dark, your way.</strong></p>
-  <p>Sixteen interactive, full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.</p>
+  <p>17 interactive, full-page theme transitions built with Three.js, Liquid Glass UI, and the View Transition API.</p>
   <p>
     <a href="https://github.com/PhatJack/theme-toggle-collection/stargazers"><img src="https://img.shields.io/github/stars/PhatJack/theme-toggle-collection?style=flat" alt="GitHub stars" /></a>
     <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-16-000000?logo=next.js" alt="Next.js 16" /></a>
@@ -35,6 +35,7 @@ Open [localhost:3000](http://localhost:3000) to try the transitions. Press **D**
 
 | Transition | Variant | Effect |
 | --- | --- | --- |
+| Liquid Drag | `liquid-drag` | A curved lens bends page content and splits colors along the theme boundary |
 | Glass Sweep | `glass-sweep` | Top-down color band |
 | Glass Squeegee | `glass-squeegee` | Narrow refracting lens that wipes from top to bottom |
 | Glass Shutter | `glass-shutter` | Two glass panels meet in the center and open onto the new theme |
@@ -45,7 +46,7 @@ Open [localhost:3000](http://localhost:3000) to try the transitions. Press **D**
 | Prism Fold | `prism-fold` | Prismatic panels |
 | Gravity Well | `gravity-well` | Spiral distortion |
 | Aurora Curtain | `aurora-curtain` | Light ribbons |
-| Diamond Grid | `diamond-grid` | Reflective facets |
+| Crystal Void | `diamond-grid` | Reflective facets |
 | Ink Bloom | `ink-bloom` | Turbulent ink |
 | Orbit Rings | `orbit-rings` | Interference waves |
 | Pixel Drift | `pixel-drift` | Voxel tiles |
@@ -68,7 +69,8 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `variant` | `ThemeVariant` | Required | Selects an effect from the catalog. |
 | `quick` | `boolean` | `false` | Shortens the selected effect. Glass Sweep uses its own timing. |
-| `gpu` | `boolean` | `true` | Pass `gpu={false}` to switch themes immediately for WebGL effects. This prop is also available in the copied Three.js and Glass Sweep/Squeegee components. |
+| `gpu` | `boolean` | `true` | Pass `gpu={false}` to switch themes immediately for WebGL effects. Copied WebGL components also accept this prop. |
+| `position` | `"top" \| "left" \| "bottom" \| "right"` | Theme-dependent | Sets the starting edge for Liquid Drag, including its copied component. Defaults to left when switching to dark and right when switching to light. |
 
 The gallery’s **GPU effects** switch can also disable WebGL animations. View Transition effects keep their animation.
 

@@ -11,11 +11,13 @@ export type ThemeVariantConfig = {
 } & (
   | ThemeMotion
   | { sweep: "glass-sweep" | "glass-squeegee" }
+  | { refraction: "liquid-drag" }
   | { viewTransition: "liquid-flood" | "black-hole" | "glass-shutter" | "stage-curtain" | "domino" }
 )
 
 // Register new effects here. The gallery renders one card per variant.
 export const themeVariants = {
+  "liquid-drag": { name: "Liquid Drag", note: "Sideways liquid refraction", accent: "#ae8cff", refraction: "liquid-drag" },
   "glass-sweep": { name: "Glass Sweep", note: "Top-down color band", accent: "#806bf5", sweep: "glass-sweep" },
   "glass-squeegee": { name: "Glass Squeegee", note: "Top-down refracting lens", accent: "#42b9d8", sweep: "glass-squeegee" },
   "glass-shutter": { name: "Glass Shutter", note: "Panels close and reopen", accent: "#9d86ff", viewTransition: "glass-shutter" },
@@ -26,7 +28,7 @@ export const themeVariants = {
   "prism-fold": { name: "Prism Fold", note: "Prismatic panels", effect: 0, accent: "#a478ff" },
   "gravity-well": { name: "Gravity Well", note: "Spiral distortion", effect: 1, accent: "#677afa" },
   "aurora-curtain": { name: "Aurora Curtain", note: "Light ribbons", effect: 2, accent: "#4acdad" },
-  "diamond-grid": { name: "Diamond Grid", note: "Reflective facets", effect: 3, accent: "#c37cff" },
+  "diamond-grid": { name: "Crystal Void", note: "Reflective facets", effect: 3, accent: "#c37cff" },
   "ink-bloom": { name: "Ink Bloom", note: "Turbulent ink", effect: 4, accent: "#e766a7" },
   "orbit-rings": { name: "Orbit Rings", note: "Interference waves", effect: 5, accent: "#50bde8" },
   "pixel-drift": { name: "Pixel Drift", note: "Voxel tiles", effect: 6, accent: "#e99a55" },

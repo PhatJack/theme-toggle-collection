@@ -12,13 +12,15 @@
   }
 
   const root = document.documentElement
-  const gpuSwitch = document.querySelector('#transitions [role="switch"]')
+  const gpuSwitch = document.querySelector('#intro [role="switch"]')
   assert(gpuSwitch?.getAttribute("aria-checked") === "true", "Turn on GPU effects before running the WebGL checks")
   for (const [name, selector] of [
     ["Gravity Well", 'canvas[data-theme-motion="1"]'],
+    ["Crystal Void", 'canvas[data-theme-motion="3"]'],
     ["Rainbow Star", 'canvas[data-theme-motion="8"]'],
     ["Glass Sweep", "canvas[data-sweep-band]"],
     ["Glass Squeegee", "canvas[data-sweep-band]"],
+    ["Liquid Drag", 'canvas[data-theme-motion="liquid-drag"]'],
   ]) {
     const wasDark = root.classList.contains("dark")
     const control = document.querySelector(`button[aria-label^="${name}"]`)
@@ -29,6 +31,13 @@
     await waitFor(canvas, `${name} canvas did not start`)
     await waitFor(() => root.classList.contains("dark") !== wasDark, "Page theme did not switch")
     assert(canvas(), "Canvas ended before the page theme switched")
+    if (name === "Liquid Drag") {
+      const farEdge = wasDark ? "0.000%" : "100.000%"
+      await waitFor(
+        () => root.style.getPropertyValue("--liquid-drag-clip").startsWith(`polygon(${farEdge} 0.000%, ${farEdge} 100.000%,`),
+        "Liquid Drag did not reveal from the default edge"
+      )
+    }
     await waitFor(() => !canvas(), `${name} canvas did not clean up`)
     console.info(`${name} switched the page theme and removed its canvas.`)
   }
