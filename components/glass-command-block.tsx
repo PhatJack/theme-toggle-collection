@@ -6,30 +6,44 @@ import { useState } from "react"
 import { GlassButton, GlassCard, GlassTabs } from "@/components/liquid-glass"
 import { toast } from "@/components/liquid-glass/glass-toast"
 
-const runners = {
-  pnpm: "pnpm dlx",
-  npm: "npx",
-  yarn: "yarn dlx",
-  bun: "bunx",
+const managers = {
+  pnpm: { run: "pnpm dlx", add: "pnpm add" },
+  npm: { run: "npx", add: "npm install" },
+  yarn: { run: "yarn dlx", add: "yarn add" },
+  bun: { run: "bunx", add: "bun add" },
 }
 
-type PackageManager = keyof typeof runners
+type PackageManager = keyof typeof managers
 
-const packageManagers = (Object.keys(runners) as PackageManager[]).map((value) => ({
+const packageManagers = (Object.keys(managers) as PackageManager[]).map((value) => ({
   value,
   label: value,
 }))
 
-export function GlassCommandBlock({ title, command }: { title: string; command: string | Record<PackageManager, string> }) {
+export function GlassCommandBlock({
+  title,
+  command,
+  packages,
+}: {
+  title: string
+  command: string
+  packages?: { runtime: string; types: string }
+}) {
   const [manager, setManager] = useState<PackageManager>("pnpm")
-  const line = typeof command === "string" ? `${runners[manager]} ${command}` : command[manager]
+  const { run, add } = managers[manager]
+  const commands = [`${run} ${command}`]
+  if (packages) {
+    commands.push(`${add} ${packages.runtime}`, `${add} -D ${packages.types}`)
+  }
+  const text = commands.join("\n")
+  const copyLabel = packages ? "Copy commands" : "Copy command"
 
   const copyCommand = async () => {
     try {
-      await navigator.clipboard.writeText(line)
-      toast.success("Command copied to clipboard")
+      await navigator.clipboard.writeText(text)
+      toast.success("Copied to clipboard")
     } catch {
-      toast.error("Could not copy the command")
+      toast.error("Could not copy to clipboard")
     }
   }
 
@@ -53,8 +67,8 @@ export function GlassCommandBlock({ title, command }: { title: string; command: 
         />
         <GlassButton
           type="button"
-          aria-label="Copy command"
-          title="Copy command"
+          aria-label={copyLabel}
+          title={copyLabel}
           material="tinted"
           size="sm"
           className="ml-auto size-7! shrink-0 bg-transparent px-0! text-neutral-600 dark:text-neutral-300"
@@ -63,7 +77,7 @@ export function GlassCommandBlock({ title, command }: { title: string; command: 
         />
       </div>
       <pre className="min-w-0 px-3 py-4 text-left font-mono text-xs leading-relaxed whitespace-pre-wrap wrap-anywhere sm:px-4 sm:text-sm">
-        <code>{line}</code>
+        <code>{text}</code>
       </pre>
     </GlassCard>
   )

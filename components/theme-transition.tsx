@@ -66,10 +66,13 @@ function ThemeCodeFiles({
       />
       {view === "code" ? (
         <>
-          <p className="text-left text-sm font-medium">Require dependencies</p>
+          <p className="text-left text-sm font-medium">Required dependencies</p>
           <GlassCommandBlock
-            title="Install Glass Button"
+            title="Install dependencies"
             command={installGlassButton}
+            packages={
+              usesThree ? { runtime: "three", types: "@types/three" } : undefined
+            }
           />
           {usesThree && (
             <GlassCommandBlock title="Install Three.js" command={installThree} />
@@ -101,6 +104,11 @@ function ThemeCodeFiles({
                 .
               </>
             )}
+          </p>
+          <p className="text-left text-sm">
+            In <code>tsconfig.json</code>, set <code>compilerOptions.target</code>{" "}
+            to <code>ES2018</code> or later. TypeScript requires this target
+            for the regular expression <code>s</code> flag used by Liquid Glass.
           </p>
           <GlassCodeBlock key="usage" {...example} />
         </>
