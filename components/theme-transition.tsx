@@ -36,6 +36,8 @@ function ThemeCodeFiles({
   sources: ThemeSources
 }) {
   const { source, example } = sources.transitions[variant]
+  const config = themeVariants[variant]
+  const usesThree = "effect" in config || "refraction" in config
   const [view, setView] = useState<"code" | "usage">("code")
 
   return (
@@ -53,10 +55,13 @@ function ThemeCodeFiles({
       />
       {view === "code" ? (
         <>
-          <p className="text-left text-sm font-medium">Require dependencies</p>
+          <p className="text-left text-sm font-medium">Required dependencies</p>
           <GlassCommandBlock
-            title="Install Glass Button"
+            title="Install dependencies"
             command={installGlassButton}
+            packages={
+              usesThree ? { runtime: "three", types: "@types/three" } : undefined
+            }
           />
           <p className="text-left text-sm font-medium">Source code</p>
           <GlassCodeBlock key="code" {...source} />
@@ -73,7 +78,7 @@ function ThemeCodeFiles({
             </a>
             . The Glass Button installer adds <code>@ui-sdk/core</code> and{" "}
             <code>@ui-sdk/react</code>.
-            {"sweep" in themeVariants[variant] && (
+            {"sweep" in config && (
               <>
                 {" Also install the "}
                 <a
@@ -85,6 +90,11 @@ function ThemeCodeFiles({
                 .
               </>
             )}
+          </p>
+          <p className="text-left text-sm">
+            In <code>tsconfig.json</code>, set <code>compilerOptions.target</code>{" "}
+            to <code>ES2018</code> or later. TypeScript requires this target
+            for the regular expression <code>s</code> flag used by Liquid Glass.
           </p>
           <GlassCodeBlock key="usage" {...example} />
         </>
