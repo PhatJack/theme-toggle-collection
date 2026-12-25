@@ -181,9 +181,10 @@ export function GlassLens({ value, orientation, disabled = false, surface: ownSu
   useEffect(() => {
     const canvas = canvasRef.current
     const root = canvas?.parentElement
-    const ctx = canvas?.getContext('2d')
-    const engine = disabled ? null : getGlassEngine()
-    if (!canvas || !root || !ctx || !engine) return
+    if (disabled || !canvas || !root || root.closest('[data-glass-no-webgl]')) return
+    const ctx = canvas.getContext('2d')
+    const engine = getGlassEngine()
+    if (!ctx || !engine) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     let target: Box | null = null

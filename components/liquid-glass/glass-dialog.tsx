@@ -32,8 +32,8 @@
 // `if (await ask()) remove()`, with `controller={ask.controller}` on the dialog and
 // `value="confirm"` on the Close part that agrees.
 // UI SDK owns the behaviour (the top layer, the inert page, the focus trap, Escape, the outside
-// press, ARIA); the kit's engine owns the material. Command-Period cancels, as Escape does. Needs @ui-sdk/core and @ui-sdk/react.
-// Without WebGL2 it is a plain frosted panel. COPY VERBATIM. MIT — https://github.com/bilalgursen/liquid-glass
+// press, ARIA); the dialog uses CSS frosted glass. Command-Period cancels, as Escape does. Needs @ui-sdk/core and @ui-sdk/react.
+// MIT — https://github.com/bilalgursen/liquid-glass
 
 import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger, type AlertDialogProps } from '@ui-sdk/react/alert-dialog'
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger, type DialogProps } from '@ui-sdk/react/dialog'
@@ -156,9 +156,9 @@ export function GlassDialog(props: GlassDialogProps) {
 /** The button that opens the dialog: a GlassButton, with its props. Outside the dialog, connect it with `controller`. */
 export function GlassDialogTrigger({ children, asChild = false, className, material, size, icon, iconPosition, tint, pull, ...rest }: GlassDialogTriggerProps) {
   const { Trigger: DialogTrigger } = useContext(Parts)
-  if (asChild) return <DialogTrigger render={Children.only(children) as ReactElement} {...rest} />
+  if (asChild) return <DialogTrigger data-glass-no-webgl="" render={Children.only(children) as ReactElement} {...rest} />
   return (
-    <DialogTrigger render={<GlassButton material={material} size={size} icon={icon} iconPosition={iconPosition} tint={tint} pull={pull} className={className} />} {...rest}>
+    <DialogTrigger data-glass-no-webgl="" render={<GlassButton material={material} size={size} icon={icon} iconPosition={iconPosition} tint={tint} pull={pull} className={className} />} {...rest}>
       {children}
     </DialogTrigger>
   )
@@ -199,6 +199,7 @@ export function GlassDialogContent({ children, className = '', dim = DIM, tint =
       )}
       <DialogContent
         data-glass-skip=""
+        data-glass-no-webgl=""
         inline={inline}
         onKeyDown={(event) => {
           // Command-Period cancels, as it does an alert on Apple platforms: it is Escape.

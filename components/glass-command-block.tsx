@@ -20,9 +20,9 @@ const packageManagers = (Object.keys(runners) as PackageManager[]).map((value) =
   label: value,
 }))
 
-export function GlassCommandBlock({ title, command }: { title: string; command: string }) {
+export function GlassCommandBlock({ title, command }: { title: string; command: string | Record<PackageManager, string> }) {
   const [manager, setManager] = useState<PackageManager>("pnpm")
-  const line = `${runners[manager]} ${command}`
+  const line = typeof command === "string" ? `${runners[manager]} ${command}` : command[manager]
 
   const copyCommand = async () => {
     try {

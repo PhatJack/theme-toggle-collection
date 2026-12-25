@@ -1,4 +1,4 @@
-// Run in the browser console on Theme Flow with GPU effects, WebGL, and motion enabled.
+// Run in the browser console on Theme Flow or /page-curl. Gallery checks require GPU effects and motion.
 ;(async () => {
   const assert = (condition, message) => {
     if (!condition) throw new Error(message)
@@ -12,6 +12,24 @@
   }
 
   const root = document.documentElement
+  if (location.pathname === "/page-curl") {
+    const toggle = document.querySelector('button[aria-label="Turn page to switch theme"]')
+    assert(toggle, "Page Curl control is missing")
+    for (let direction = 0; direction < 2; direction++) {
+      const wasDark = root.classList.contains("dark")
+      const nextTheme = wasDark ? "light" : "dark"
+      toggle.click()
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        assert(root.dataset.themeViewTransition === "page-curl", "Page Curl did not start")
+        assert(document.querySelector(`[inert] [data-palette="${nextTheme}"]`), "Page Curl did not reveal the next theme")
+        assert(root.classList.contains("dark") === wasDark, "Theme changed before the page turned")
+      }
+      await waitFor(() => root.classList.contains("dark") !== wasDark, "Page Curl did not switch the theme")
+      await waitFor(() => !root.hasAttribute("data-theme-view-transition"), "Page Curl did not clean up")
+    }
+    console.info("Page Curl switched both themes and cleaned up.")
+    return
+  }
   const gpuSwitch = document.querySelector('#intro [role="switch"]')
   assert(gpuSwitch?.getAttribute("aria-checked") === "true", "Turn on GPU effects before running the WebGL checks")
   for (const [name, selector] of [

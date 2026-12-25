@@ -1,0 +1,189 @@
+.stage {
+  --light-paper: #f8f3e9;
+  --dark-paper: #242321;
+  --back: #d0c3aa;
+  --rim: #fcf4e3;
+  --under: var(--dark-paper);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+:global(.dark) .stage {
+  --back: #3d3a34;
+  --rim: #706756;
+  --under: var(--light-paper);
+}
+
+.sheet {
+  --paper: var(--light-paper);
+  --ink: #29241d;
+  --muted: #65594a;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 6rem 1.5rem 8rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.sheet[data-palette="dark"],
+:global(.dark) .sheet:not([data-palette]) {
+  --paper: var(--dark-paper);
+  --ink: #f3ead9;
+  --muted: #c6b9a5;
+}
+
+.header {
+  position: absolute;
+  inset: 1.5rem clamp(1.5rem, 6vw, 6rem) auto;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  font-size: 0.875rem;
+}
+
+.header a:hover,
+.intro a:hover {
+  text-decoration: underline;
+}
+
+.intro {
+  width: min(100%, 38rem);
+  text-align: center;
+}
+
+.intro h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.intro p {
+  max-width: 32ch;
+  margin: 1.5rem auto 0;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.intro a {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-underline-offset: 0.25em;
+}
+
+.overlay,
+.reveal,
+.fold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reveal {
+  clip-path: var(--reveal);
+}
+
+.reveal::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--angle),
+    #0006 var(--crease),
+    transparent calc(var(--crease) + var(--shade))
+  );
+  content: "";
+}
+
+.fold {
+  filter: drop-shadow(-3px -4px 6px #0003);
+}
+
+.fold::before {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--fold);
+  background: linear-gradient(
+    var(--angle),
+    var(--back) calc(var(--crease) - var(--shade)),
+    var(--rim) calc(var(--crease) - var(--shade) * 0.3),
+    var(--back) var(--crease)
+  );
+  content: "";
+}
+
+.corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 6rem;
+  height: 6rem;
+  cursor: grab;
+  filter: drop-shadow(-2px -3px 4px #0003);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.corner:active {
+  cursor: grabbing;
+}
+
+.corner:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.corner::before,
+.corner::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 80px;
+  height: 80px;
+  transform: scale(0.55);
+  transform-origin: bottom right;
+  transition: transform 200ms ease-out;
+  content: "";
+}
+
+.corner::before {
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  background: linear-gradient(135deg, #0004 50%, transparent 72%), var(--under);
+}
+
+.corner::after {
+  clip-path: polygon(0 100%, 0 0, 100% 0);
+  background: linear-gradient(
+    135deg,
+    var(--back) 3%,
+    var(--rim) 34%,
+    var(--back) 50%
+  );
+}
+
+.corner:focus-visible::before,
+.corner:focus-visible::after {
+  transform: scale(1);
+}
+
+@media (hover: hover) {
+  .corner:hover::before,
+  .corner:hover::after {
+    transform: scale(1);
+  }
+}
+
+.overlay:not([hidden]) + .corner::before,
+.overlay:not([hidden]) + .corner::after {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner::before,
+  .corner::after {
+    transition: none;
+  }
+}

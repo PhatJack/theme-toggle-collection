@@ -82,7 +82,7 @@ export default async function Page() {
               <span className="block">your way.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-[42ch] text-[clamp(0.94rem,1.5vw,1.06rem)] leading-[1.65] text-pretty text-[#555963] dark:text-[#bbbcc8]">
-              Switch the whole page between light and dark with eighteen effects.
+              Switch the whole page between light and dark with nineteen effects.
               Copy the code to use in your project.
             </p>
             <div className="mt-8.25 flex flex-wrap items-center justify-center gap-3">

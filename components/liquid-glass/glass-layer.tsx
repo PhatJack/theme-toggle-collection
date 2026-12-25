@@ -618,9 +618,10 @@ export function GlassLayer({
   useEffect(() => {
     const canvas = canvasRef.current
     const host = canvas?.parentElement
-    const ctx = canvas?.getContext('2d')
-    const engine = disabled ? null : getGlassEngine()
-    if (!canvas || !host || !ctx || !engine) return
+    if (disabled || !canvas || !host || host.closest('[data-glass-no-webgl]')) return
+    const ctx = canvas.getContext('2d')
+    const engine = getGlassEngine()
+    if (!ctx || !engine) return
 
     const clear = material === 'clear'
     let w = 0
