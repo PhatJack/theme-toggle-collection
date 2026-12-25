@@ -28,12 +28,6 @@ const utilityButton =
   "w-8 border border-[#e4dfd8] bg-[#eeeae3] px-0! text-[#292722] hover:border-[#57534d] dark:border-[#282a34] dark:bg-[#282933] dark:text-[#e7e7ef] dark:hover:border-[#bfc3d1]"
 const installGlassButton =
   "shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/button.json"
-const installThree = {
-  pnpm: "pnpm add three\npnpm add -D @types/three",
-  npm: "npm install three\nnpm install -D @types/three",
-  yarn: "yarn add three\nyarn add -D @types/three",
-  bun: "bun add three\nbun add -d @types/three",
-}
 const cardClass =
   "max-56.25:min-h-56.25 grid h-full min-h-65.75 grid-rows-[auto_1fr_auto] rounded-[21px] px-5 py-4.75 [&>span[aria-hidden]]:shadow-[0_3px_10px_rgb(20_21_26/0.1)]!"
 const cardTitleClass =
@@ -71,11 +65,21 @@ function ThemeCodeFiles({
             title="Install dependencies"
             command={installGlassButton}
             packages={
-              usesThree ? { runtime: "three", types: "@types/three" } : undefined
+              usesThree
+                ? { runtime: "three", types: "@types/three" }
+                : undefined
             }
           />
           {usesThree && (
-            <GlassCommandBlock title="Install Three.js" command={installThree} />
+            <GlassCommandBlock
+              title="Install dependencies"
+              command={installGlassButton}
+              packages={
+                usesThree
+                  ? { runtime: "three", types: "@types/three" }
+                  : undefined
+              }
+            />
           )}
           <p className="text-left text-sm font-medium">Source code</p>
           <GlassCodeBlock key="code" {...source} />
@@ -106,9 +110,10 @@ function ThemeCodeFiles({
             )}
           </p>
           <p className="text-left text-sm">
-            In <code>tsconfig.json</code>, set <code>compilerOptions.target</code>{" "}
-            to <code>ES2018</code> or later. TypeScript requires this target
-            for the regular expression <code>s</code> flag used by Liquid Glass.
+            In <code>tsconfig.json</code>, set{" "}
+            <code>compilerOptions.target</code> to <code>ES2018</code> or later.
+            TypeScript requires this target for the regular expression{" "}
+            <code>s</code> flag used by Liquid Glass.
           </p>
           <GlassCodeBlock key="usage" {...example} />
         </>
@@ -251,7 +256,9 @@ export function ThemeGallery({ sources }: { sources: ThemeSources }) {
               <File aria-hidden="true" size={52} strokeWidth={1.25} />
             </div>
             <div className="flex items-center justify-between gap-2">
-              <h3 id="page-curl-card-title" className={cardTitleClass}>Page Curl</h3>
+              <h3 id="page-curl-card-title" className={cardTitleClass}>
+                Page Curl
+              </h3>
               <span className="flex items-center gap-1 text-xs group-hover:underline">
                 Open demo <ArrowUpRight aria-hidden="true" size={15} />
               </span>
