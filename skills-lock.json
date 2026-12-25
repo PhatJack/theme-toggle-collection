@@ -1,5 +1,12 @@
 {
   "skills": {
+    "humanizer": {
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "computedHash": "5ecbacbfa039a4549479be8cf2e9c52ad051d6d8b615be862aa706e3d9c5c380",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
     "liquid-glass": {
       "commit": "38ed8b9b2792e80cc6878230f395318a9c1d4d61",
       "computedHash": "f1d00eb3df159335ac9922271911b134fe3c50b4323981f9e2d0ecad147d3a00",
