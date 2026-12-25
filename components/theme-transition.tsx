@@ -91,6 +91,11 @@ function ThemeCodeFiles({
               </>
             )}
           </p>
+          <p className="text-left text-sm">
+            In <code>tsconfig.json</code>, set <code>compilerOptions.target</code>{" "}
+            to <code>ES2018</code> or later. TypeScript requires this target
+            for the regular expression <code>s</code> flag used by Liquid Glass.
+          </p>
           <GlassCodeBlock key="usage" {...example} />
         </>
       )}
