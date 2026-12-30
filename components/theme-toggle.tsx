@@ -14,6 +14,7 @@ import { playGlassShutter } from "@/data/resource/glass-shutter"
 import { playLiquidFlood } from "@/data/resource/liquid-flood"
 import type { LiquidDragPosition } from "@/data/resource/liquid-drag"
 import { playStageCurtain } from "@/data/resource/stage-curtain"
+import { playVenom } from "@/data/resource/venom"
 import { themeVariants, type ThemeVariant } from "@/data/varitants"
 
 type Theme = "light" | "dark"
@@ -55,6 +56,7 @@ function animateTheme(
 
   if ("viewTransition" in motion) {
     if (motion.viewTransition === "liquid-flood") void playLiquidFlood(control, apply, quick)
+    else if (motion.viewTransition === "venom") void playVenom(control, theme === "dark", apply, quick, gpu && areGpuEffectsEnabled())
     else void viewTransitions[motion.viewTransition](apply, quick)
     return
   }

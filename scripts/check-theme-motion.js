@@ -30,6 +30,30 @@
     console.info("Page Curl switched both themes and cleaned up.")
     return
   }
+  const venomToggle = document.querySelector('button[aria-label^="Venom ·"]')
+  assert(venomToggle, "Venom control is missing")
+  venomToggle.scrollIntoView({ behavior: "instant", block: "center" })
+  await new Promise(requestAnimationFrame)
+  for (let direction = 0; direction < 2; direction++) {
+    const wasDark = root.classList.contains("dark")
+    venomToggle.click()
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const mask = () => document.querySelector("#theme-venom-mask path[d]")
+      await waitFor(mask, "Venom mask did not start")
+      const path = mask().getAttribute("d")
+      await waitFor(() => mask()?.getAttribute("d") !== path, "Venom mask did not animate")
+      const snapshot = wasDark ? "::view-transition-old(root)" : "::view-transition-new(root)"
+      assert(getComputedStyle(root, snapshot).maskImage.includes("theme-venom-mask"), "Venom did not mask the dark theme")
+      const patches = () => document.querySelector("[data-venom-patches]")?.getAttribute("d")?.match(/M/g)?.length ?? 0
+      const covered = () => document.querySelector("#theme-venom-mask rect")?.getAttribute("fill") === "white"
+      await waitFor(() => patches() >= 3 && !covered(), "Venom did not grab scattered patches before filling the page")
+      if (!wasDark) await waitFor(covered, "Venom did not cover the full page before cleanup")
+    }
+    await waitFor(() => root.classList.contains("dark") !== wasDark, "Venom did not switch the theme")
+    await waitFor(() => !document.querySelector("[data-venom-sheen], #theme-venom-mask, [data-theme-view-transition]"), "Venom did not clean up")
+  }
+  console.info("Venom switched both themes and cleaned up.")
+
   const gpuSwitch = document.querySelector('#intro [role="switch"]')
   assert(gpuSwitch?.getAttribute("aria-checked") === "true", "Turn on GPU effects before running the WebGL checks")
   for (const [name, selector] of [

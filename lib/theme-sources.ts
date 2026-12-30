@@ -28,8 +28,10 @@ async function readTransition(variant: ThemeVariant) {
 }
 
 function usage(variant: ThemeVariant, componentPath: string) {
-  const usesWebGL = !("viewTransition" in themeVariants[variant])
-  const gpuHint = usesWebGL ? '\n        {/* Set gpu={false} to skip the WebGL animation. */}' : ""
+  const usesWebGL = variant === "venom" || !("viewTransition" in themeVariants[variant])
+  const gpuHint = variant === "venom"
+    ? '\n        {/* Set gpu={false} to keep the reveal with flat shading. */}'
+    : usesWebGL ? '\n        {/* Set gpu={false} to skip the WebGL animation. */}' : ""
   const position = variant === "liquid-drag" ? ' position="top"' : ""
   return highlight(`"use client"
 

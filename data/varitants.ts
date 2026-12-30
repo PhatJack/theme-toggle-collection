@@ -12,11 +12,12 @@ export type ThemeVariantConfig = {
   | ThemeMotion
   | { sweep: "glass-sweep" | "glass-squeegee" }
   | { refraction: "liquid-drag" }
-  | { viewTransition: "flame-on" | "liquid-flood" | "black-hole" | "glass-shutter" | "stage-curtain" | "domino" }
+  | { viewTransition: "venom" | "flame-on" | "liquid-flood" | "black-hole" | "glass-shutter" | "stage-curtain" | "domino" }
 )
 
 // Register new effects here. The gallery renders one card per variant.
 export const themeVariants = {
+  venom: { name: "Venom", note: "Black tendrils latch onto scattered areas", accent: "#67668f", viewTransition: "venom" },
   "flame-on": { name: "Flame On", note: "Fire climbs from bottom to top", accent: "#fb762e", viewTransition: "flame-on" },
   "liquid-drag": { name: "Liquid Drag", note: "Sideways liquid refraction", accent: "#ae8cff", refraction: "liquid-drag" },
   "glass-sweep": { name: "Glass Sweep", note: "Top-down color band", accent: "#806bf5", sweep: "glass-sweep" },
