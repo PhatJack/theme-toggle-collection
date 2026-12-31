@@ -17,7 +17,7 @@ export type ThemeVariantConfig = {
 
 // Register new effects here. The gallery renders one card per variant.
 export const themeVariants = {
-  venom: { name: "Venom", note: "Black tendrils latch onto scattered areas", accent: "#67668f", viewTransition: "venom" },
+  venom: { name: "Venom", note: "Tendrils tear words and images from the page", accent: "#67668f", viewTransition: "venom", author: { name: "Siddharth Meena", github: "https://github.com/SiddDevZ/theme-fx" } },
   "flame-on": { name: "Flame On", note: "Fire climbs from bottom to top", accent: "#fb762e", viewTransition: "flame-on" },
   "liquid-drag": { name: "Liquid Drag", note: "Sideways liquid refraction", accent: "#ae8cff", refraction: "liquid-drag" },
   "glass-sweep": { name: "Glass Sweep", note: "Top-down color band", accent: "#806bf5", sweep: "glass-sweep" },

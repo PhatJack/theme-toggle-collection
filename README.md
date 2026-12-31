@@ -15,7 +15,7 @@
 ## Highlights
 
 - **Full-page previews** — Try each transition directly in the gallery. Every switch changes the theme across the page.
-- **Copy-ready source** — Copy the switch and its renderer as one file, then open **Usage** for a working example.
+- **Copy-ready source** — Copy the source files, then open **Usage** for a working example.
 - **Reduced motion** — Theme changes apply immediately when the browser requests reduced motion.
 
 ## Quick Start
@@ -35,7 +35,7 @@ Open [localhost:3000](http://localhost:3000) to try the transitions. Press **D**
 
 | Transition | Variant | Effect |
 | --- | --- | --- |
-| Venom | `venom` | Glossy Three.js tendrils grab scattered parts of the page until the dark patches join |
+| Venom | `venom` | [Siddharth Meena’s theme-fx effect](https://github.com/SiddDevZ/theme-fx) tears words and images from the page with WebGL tendrils |
 | Flame On | `flame-on` | Fire rises from the bottom and reveals the new theme behind it |
 | Liquid Drag | `liquid-drag` | A curved lens bends page content and splits colors along the theme boundary |
 | Glass Sweep | `glass-sweep` | Top-down color band |
@@ -74,7 +74,7 @@ export default function Example() {
 | `gpu` | `boolean` | `true` | Pass `gpu={false}` to switch themes immediately for WebGL effects. Copied WebGL components also accept this prop. |
 | `position` | `"top" \| "left" \| "bottom" \| "right"` | Theme-dependent | Sets the starting edge for Liquid Drag, including its copied component. Defaults to left when switching to dark and right when switching to light. |
 
-The gallery’s **GPU effects** switch can also disable WebGL animations. View Transition effects keep their animation, and Venom uses a flat reveal when WebGL shading is off.
+The gallery’s **GPU effects** switch can also disable WebGL animations, including Venom. View Transition effects keep their animation.
 
 ## Local Development
 

@@ -40,9 +40,9 @@ function ThemeCodeFiles({
   variant: ThemeVariant
   sources: ThemeSources
 }) {
-  const { source, example } = sources.transitions[variant]
+  const { source, example, renderer } = sources.transitions[variant]
   const config = themeVariants[variant]
-  const usesThree = variant === "venom" || "effect" in config || "refraction" in config
+  const usesThree = "effect" in config || "refraction" in config
   const [view, setView] = useState<"code" | "usage">("code")
 
   return (
@@ -72,6 +72,7 @@ function ThemeCodeFiles({
           />
           <p className="text-left text-sm font-medium">Source code</p>
           <GlassCodeBlock key="code" {...source} />
+          {renderer && <GlassCodeBlock {...renderer} />}
         </>
       ) : (
         <>

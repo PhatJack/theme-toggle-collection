@@ -20,18 +20,20 @@ async function readTransition(variant: ThemeVariant) {
   const path = `data/resource/${variant}.tsx`
   const code = await readFile(join(process.cwd(), path), "utf8")
   const componentPath = `components/${variant}`
-  const [source, example] = await Promise.all([
+  const [source, example, renderer] = await Promise.all([
     highlight(code, `${componentPath}.tsx`),
     usage(variant, componentPath),
+    variant === "venom"
+      ? readFile(join(process.cwd(), "data/resource/venom-renderer.js"), "utf8")
+        .then((code) => ({ code, title: "components/venom-renderer.js", language: "JavaScript" }))
+      : null,
   ])
-  return { source, example }
+  return { source, example, renderer }
 }
 
 function usage(variant: ThemeVariant, componentPath: string) {
   const usesWebGL = variant === "venom" || !("viewTransition" in themeVariants[variant])
-  const gpuHint = variant === "venom"
-    ? '\n        {/* Set gpu={false} to keep the reveal with flat shading. */}'
-    : usesWebGL ? '\n        {/* Set gpu={false} to skip the WebGL animation. */}' : ""
+  const gpuHint = usesWebGL ? '\n        {/* Set gpu={false} to skip the WebGL animation. */}' : ""
   const position = variant === "liquid-drag" ? ' position="top"' : ""
   return highlight(`"use client"
 

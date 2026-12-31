@@ -31,3 +31,7 @@ SOFTWARE.
 ## Twemoji
 
 The hero stickers use Twemoji graphics under CC BY 4.0. See the [asset notice](public/afterlight-stickers/NOTICE.txt).
+
+## theme-fx
+
+Venom adapts Siddharth Meena’s MIT-licensed [theme-fx](https://github.com/SiddDevZ/theme-fx/tree/1e4bc8b27f0e9c7e1ba8c450c3d0b3049199e0b0) renderer. Its copyright and license are included in [venom-renderer.js](data/resource/venom-renderer.js).
